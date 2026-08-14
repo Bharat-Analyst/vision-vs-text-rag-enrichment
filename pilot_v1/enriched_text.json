@@ -1,0 +1,980 @@
+[
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "latex": "$\\min_G \\max_D V(D, G) = \\mathbb{E}_{x\\sim p_{data}(x)}[\\log D(x)] + \\mathbb{E}_{z\\sim p_z(z)}[\\log(1 - D(G(z)))]$",
+    "explanation": "This formula computes the value function of a two-player minimax game between the generator G and the discriminator D, where the goal is to minimize the difference between the generated data distribution and the real data distribution."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "latex": "$\\log(1 - D(G(z)))$",
+    "explanation": "This formula computes the logarithm of the probability that the discriminator D incorrectly classifies a generated sample G(z) as real data."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "latex": "$\\log D(G(z))$",
+    "explanation": "This formula computes the logarithm of the probability that the discriminator D correctly classifies a generated sample G(z) as real data, used as an alternative objective function for training G."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "latex": "$D^*(x) = \\frac{p_{data}(x)}{p_{data}(x) + p_g(x)}$",
+    "explanation": "This formula computes the optimal discriminator D* that distinguishes between the real data distribution and the generated data distribution."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$\\nabla_{\\theta_d} \\frac{1}{m} \\sum_{i=1}^{m} \\left[ \\log D(x^{(i)}) + \\log (1 - D(G(z^{(i)}))) \\right]$",
+    "explanation": "This formula computes the stochastic gradient of the discriminator's loss function with respect to its parameters, which is used to update the discriminator during training."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$\\nabla_{\\theta_g} \\frac{1}{m} \\sum_{i=1}^{m} \\log (1 - D(G(z^{(i)})))$",
+    "explanation": "This formula computes the stochastic gradient of the generator's loss function with respect to its parameters, which is used to update the generator during training."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$D^*_G(x) = \\frac{p_{data}(x)}{p_{data}(x) + p_g(x)}$",
+    "explanation": "This formula computes the optimal discriminator for a given generator, which is the probability that a given sample comes from the true data distribution rather than the generated distribution."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$V(G, D) = \\int_x p_{data}(x) \\log(D(x)) dx + \\int_z p_z(z) \\log(1 - D(G(z))) dz$",
+    "explanation": "This formula computes the value function for the discriminator, which is the expected log-likelihood of correctly distinguishing between real and generated samples."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$V(G, D) = \\int_x p_{data}(x) \\log(D(x)) + p_g(x) \\log(1 - D(x)) dx$",
+    "explanation": "This formula is an alternative expression for the value function, which combines the two integrals into a single integral over the data space."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$C(G) = \\max_D V(G, D)$",
+    "explanation": "This formula computes the maximum value function for a given generator, which is the maximum expected log-likelihood of correctly distinguishing between real and generated samples over all possible discriminators."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$C(G) = E_{x \\sim p_{data}}[\\log D^*_G(x)] + E_{z \\sim p_z}[\\log(1 - D^*_G(G(z)))]$",
+    "explanation": "This formula is an alternative expression for the maximum value function, which is the expected log-likelihood of correctly distinguishing between real and generated samples under the optimal discriminator."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "latex": "$C(G) = E_{x \\sim p_{data}} \\left[ \\log \\frac{p_{data}(x)}{p_{data}(x) + p_g(x)} \\right] + E_{x \\sim p_g} \\left[ \\log \\frac{p_g(x)}{p_{data}(x) + p_g(x)} \\right]$",
+    "explanation": "This formula is an alternative expression for the maximum value function, which is the expected log-likelihood of correctly distinguishing between real and generated samples under the optimal discriminator, expressed in terms of the data and generated distributions."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$mt = \\beta_1 \\cdot mt_{-1} + (1 - \\beta_1) \\cdot gt$",
+    "explanation": "Updates the biased first moment estimate"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$vt = \\beta_2 \\cdot vt_{-1} + (1 - \\beta_2) \\cdot g^2_t$",
+    "explanation": "Updates the biased second raw moment estimate"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$bmt = \\frac{mt}{1 - \\beta^t_1}$",
+    "explanation": "Computes the bias-corrected first moment estimate"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$bvt = \\frac{vt}{1 - \\beta^t_2}$",
+    "explanation": "Computes the bias-corrected second raw moment estimate"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$\\theta_t = \\theta_{t-1} - \\alpha \\cdot \\frac{bmt}{\\sqrt{bvt} + \\epsilon}$",
+    "explanation": "Updates the parameters"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$\\Delta_t = \\alpha \\cdot \\frac{bmt}{\\sqrt{bvt}}$",
+    "explanation": "The effective step taken in parameter space at timestep t"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$|\\Delta_t| \\leq \\alpha \\cdot \\frac{1 - \\beta_1}{\\sqrt{1 - \\beta_2}}$",
+    "explanation": "An upper bound for the effective stepsize"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "latex": "$|\\Delta_t| \\leq \\alpha$",
+    "explanation": "Another upper bound for the effective stepsize"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "|\\Delta t| \\leq \\alpha",
+    "explanation": "The magnitude of the steps taken in parameter space at each timestep is approximately bounded by the stepsize setting alpha"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "|b_{mt}/\\sqrt{b_{vt}}| < 1",
+    "explanation": "The signal-to-noise ratio is less than 1, indicating uncertainty in the direction of the gradient"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "(1 - \\beta_1) = \\sqrt{1 - \\beta_2}",
+    "explanation": "A condition for the effective stepsize to be smaller in less sparse cases"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "b_{mt}/\\sqrt{b_{vt}} \\approx \\pm 1",
+    "explanation": "The signal-to-noise ratio is approximately 1 in more common scenarios"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "|E[g]|/\\sqrt{E[g^2]} \\leq 1",
+    "explanation": "A bound on the ratio of the expected gradient to the standard deviation of the gradient"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "(c \\cdot b_{mt})/(\\sqrt{c^2 \\cdot b_{vt}}) = b_{mt}/\\sqrt{b_{vt}}",
+    "explanation": "The effective stepsize is invariant to the scale of the gradients"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "v_t = \\beta_2 \\cdot v_{t-1} + (1 - \\beta_2) \\cdot g_t^2",
+    "explanation": "The update rule for the exponential moving average of the squared gradient"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "v_t = (1 - \\beta_2) \\sum_{i=1}^{t} \\beta_2^{t-i} \\cdot g_i^2",
+    "explanation": "The exponential moving average of the squared gradient as a function of all previous gradients"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "E[v_t] = E[g_t^2] \\cdot (1 - \\beta_2^t) + \\zeta",
+    "explanation": "The expected value of the exponential moving average of the squared gradient"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "latex": "(1 - \\beta_2^t)",
+    "explanation": "The term causing initialization bias in the exponential moving average"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 8,
+    "latex": "$\\log_{10}(\\alpha)$",
+    "explanation": "The base-10 logarithm of the step size alpha, which is a measure of how quickly the model learns from the data"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 8,
+    "latex": "$v_t = \\beta_2^p v_{t-1} + (1 - \\beta_2^p) |g_t|^p$",
+    "explanation": "The update rule for the Lp norm based algorithm, where vt is the scaled Lp norm of the gradients at time t, \u03b22 is a hyperparameter, and gt is the gradient at time t"
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 8,
+    "latex": "$v_t = (1 - \\beta_2^p) \\sum_{i=1}^{t} \\beta_2^{p(t-i)} |g_i|^p$",
+    "explanation": "The recursive formula for the Lp norm based algorithm, which represents the scaled Lp norm of the gradients at time t as a weighted sum of past gradients"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "latex": "$\\frac{\\partial Norm(x, X)}{\\partial x}$",
+    "explanation": "The partial derivative of the normalization function with respect to the input x, which is needed for backpropagation"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "latex": "$\\frac{\\partial Norm(x, X)}{\\partial X}$",
+    "explanation": "The partial derivative of the normalization function with respect to the set of all inputs X, which is needed for backpropagation"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "latex": "$Cov[x] = E[x x^T] - E[x] E[x]^T$",
+    "explanation": "The covariance matrix of the input x, which is used for whitening"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "latex": "$Cov[x]^{-1/2}(x - E[x])$",
+    "explanation": "The whitened activation, which is the input x normalized by the inverse square root of the covariance matrix"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "latex": "$b_x(k) = \\frac{x(k) - E[x(k)]}{\\sqrt{Var[x(k)]}}$",
+    "explanation": "The normalized activation, which is the input x(k) normalized by subtracting the mean and dividing by the standard deviation"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "latex": "$y(k) = \\gamma(k) b_x(k) + \\beta(k)$",
+    "explanation": "The scaled and shifted normalized activation, which is used to restore the representation power of the network"
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{1}{m} \\sum_{i=1}^{m} b_{xi} = 0$",
+    "explanation": "This equation computes the average of the normalized activations, which is expected to be 0."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{1}{m} \\sum_{i=1}^{m} b_{xi}^2 = 1$",
+    "explanation": "This equation computes the average of the squared normalized activations, which is expected to be 1, indicating a variance of 1."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$y^{(k)} = \\gamma^{(k)}b_{x}^{(k)} + \\beta^{(k)}$",
+    "explanation": "This equation applies a linear transformation to the normalized activation, scaling it by gamma and shifting it by beta."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial \\ell}{\\partial b_{xi}} = \\frac{\\partial \\ell}{\\partial y_i} \\cdot \\gamma$",
+    "explanation": "This equation computes the partial derivative of the loss with respect to the normalized activation, using the chain rule."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial \\ell}{\\partial \\sigma_B^2} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial b_{xi}} \\cdot \\frac{(x_i - \\mu_B)}{-2(\\sigma_B^2 + \\epsilon)^{3/2}}$",
+    "explanation": "This equation computes the partial derivative of the loss with respect to the variance of the mini-batch, using the chain rule."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial \\ell}{\\partial \\mu_B} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial b_{xi}} \\cdot \\frac{-1}{\\sqrt{\\sigma_B^2 + \\epsilon}} + \\frac{\\partial \\ell}{\\partial \\sigma_B^2} \\cdot \\sum_{i=1}^{m} \\frac{-2(x_i - \\mu_B)}{m}$",
+    "explanation": "This equation computes the partial derivative of the loss with respect to the mean of the mini-batch, using the chain rule."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial \\ell}{\\partial x_i} = \\frac{\\partial \\ell}{\\partial b_{xi}} \\cdot \\frac{1}{\\sqrt{\\sigma_B^2 + \\epsilon}} + \\frac{\\partial \\ell}{\\partial \\sigma_B^2} \\cdot \\frac{2(x_i - \\mu_B)}{m} + \\frac{\\partial \\ell}{\\partial \\mu_B} \\cdot \\frac{1}{m}$",
+    "explanation": "This equation computes the partial derivative of the loss with respect to the input, using the chain rule."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial \\ell}{\\partial \\gamma} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial y_i} \\cdot b_{xi}$",
+    "explanation": "This equation computes the partial derivative of the loss with respect to the scaling factor gamma."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial \\ell}{\\partial \\beta} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial y_i}$",
+    "explanation": "This equation computes the partial derivative of the loss with respect to the shifting factor beta."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$b_x = \\frac{x - E[x]}{\\sqrt{Var[x] + \\epsilon}}$",
+    "explanation": "This equation normalizes the input by subtracting the mean and dividing by the standard deviation, with a small value epsilon added for stability."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "latex": "$Var[x] = \\frac{m}{m-1} \\cdot E[\\sigma_B^2]$",
+    "explanation": "This equation estimates the population variance using the sample variance of the mini-batches."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "latex": "z = g(Wu + b)",
+    "explanation": "This formula computes the output of a neural network layer, where z is the output, g is a nonlinearity function, W and b are learned parameters, and u is the input."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "latex": "z = g(BN(Wu))",
+    "explanation": "This formula computes the output of a neural network layer with batch normalization, where z is the output, g is a nonlinearity function, BN is the batch normalization transform, and u is the input."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "latex": "BN(Wu) = BN((aW)u)",
+    "explanation": "This formula shows that batch normalization is invariant to the scale of the weights, where a is a scalar and W are the weights."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "latex": "\\frac{\\partial BN((aW)u)}{\\partial u} = \\frac{\\partial BN(Wu)}{\\partial u}",
+    "explanation": "This formula shows that the derivative of batch normalization with respect to the input is unaffected by the scale of the weights."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "latex": "\\frac{\\partial BN((aW)u)}{\\partial (aW)} = \\frac{1}{a} \\cdot \\frac{\\partial BN(Wu)}{\\partial W}",
+    "explanation": "This formula shows that the derivative of batch normalization with respect to the weights is affected by the scale of the weights."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "latex": "JJ^T = I",
+    "explanation": "This formula shows that the Jacobian matrix of a linear transformation has a product with its transpose that is equal to the identity matrix, which preserves the gradient magnitudes during backpropagation."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 7,
+    "latex": "g(t) = \\frac{1}{1+\\exp(-x)}",
+    "explanation": "This is the sigmoid function, which is a mathematical function that maps any real-valued number to a value between 0 and 1, often used as an activation function in neural networks."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 4,
+    "latex": "dX_t = \\Delta \\psi(\\xi, X_t)dt + \\sum_{k=1}^{\\infty} f_k X_t d\\beta_k t",
+    "explanation": "This equation describes the evolution of a stochastic process X_t, where the change in X_t is driven by a spatially dependent nonlinearity and a linear multiplicative noise term."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 4,
+    "latex": "dX_{\\varepsilon t} = \\Delta \\left( a \\left( \\frac{\\xi}{\\varepsilon} \\right) [m] \\right) dt + \\sum_{k=1}^{\\infty} f_k X_{\\varepsilon t} d\\beta_k t",
+    "explanation": "This equation represents a stochastic process with a spatially dependent term that depends on the parameter \\varepsilon, which is used to study homogenization."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 4,
+    "latex": "dX_t = -\\nabla \\phi(X_t) dt + dW_t",
+    "explanation": "This equation describes a stochastic process X_t, where the change in X_t is driven by a potential \\phi and an additive noise term."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 4,
+    "latex": "dX_{\\varepsilon t} = \\text{div} \\left( a \\left( \\frac{\\xi}{\\varepsilon}, \\nabla X_{\\varepsilon t} \\right) \\right) dt + dW_t",
+    "explanation": "This equation represents a stochastic process with a spatially dependent term that depends on the parameter \\varepsilon, which is used to study homogenization of p-Laplace equations."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 4,
+    "latex": "dX_{\\varepsilon t} = \\text{div} \\left( a \\left( \\frac{\\xi}{\\varepsilon} \\right) |\\nabla X_{\\varepsilon t}|^{p-2} \\nabla X_{\\varepsilon t} \\right) dt + B(X_{\\varepsilon t}) dW_t",
+    "explanation": "This equation represents a stochastic singular p-Laplace equation with a spatially dependent term and a multiplicative noise term."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "\\|u\\|_{TV} := \\sup\\left\\{\\int_{O} u \\div \\eta d\\xi : \\eta \\in C^\\infty_0(O; \\mathbb{R}^d), \\|\\eta\\|_{L^\\infty} \\leq 1\\right\\}",
+    "explanation": "This formula computes the total variation semi-norm of a function u, which measures how much the function changes over the domain O."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "\\|B(x) - B(y)\\|_{L^2(U, H)} \\leq L \\|x - y\\|_H",
+    "explanation": "This formula describes the Lipschitz continuity of the diffusion coefficient B, meaning that the difference in B's output is bounded by a constant L times the difference in input."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "M_O(v) := \\frac{1}{|O|} \\int_O v(\\xi) d\\xi",
+    "explanation": "This formula computes the average value of a function v over a bounded set O."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "\\bar{v}(\\xi) = \\begin{cases} v(\\xi) & \\text{if } \\xi \\in O \\\\ 0 & \\text{otherwise} \\end{cases}",
+    "explanation": "This formula defines the extension of a function v to the entire space Rd, by setting it to 0 outside the original domain O."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "dX_t \\in -\\partial\\phi(X_t) dt + B(X_t) dW_t",
+    "explanation": "This formula describes a stochastic partial differential equation (SPDE), where Xt is the solution, phi is a convex function, B is a diffusion coefficient, and Wt is a Wiener process."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "ess \\sup_{t \\in [0, T]} E\\|X_t\\|^2_H + E \\int_0^T \\phi(X_r) dr \\leq C(E\\|x_0\\|^2_H + 1)",
+    "explanation": "This formula describes a regularity condition for the solution Xt of the SPDE, bounding its expected value and the integral of phi over time."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "latex": "Z_t = Z_0 + \\int_0^t G_r dr + \\int_0^t F_r dW_r",
+    "explanation": "This formula defines an admissible test function Zt, which is used to formulate the variational inequality for the SPDE solution Xt."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "latex": "(4) Pr(\\tilde{a}_i = 0) = p",
+    "explanation": "The probability that a unit in the pooling region is dropped out"
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "latex": "(5) Multinomial(\\tilde{a}_i | p_i = \\frac{1}{n} + p)",
+    "explanation": "A multinomial distribution over the units in the pooling region, where each unit has a probability of being selected"
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "latex": "(6) C = (t+1)^{rs}",
+    "explanation": "The number of possible models that can be trained with max-pooling dropout, which is exponential in the number of units fed into the max-pooling layer"
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "latex": "(7) a = \\max(a_i) \\times p",
+    "explanation": "The scaled max-pooling scheme, where the strongest activation is scaled down by the retaining probability"
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "latex": "(8) a = \\sum_{i=1}^{n} p_i a_i",
+    "explanation": "The probabilistic weighted pooling scheme, where each activation is weighted by its probability of being selected"
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "latex": "(9) m_{l,k} \\sim Bernoulli(p)",
+    "explanation": "The dropout mask for a convolutional layer, where each element is sampled from a Bernoulli distribution with probability p"
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "latex": "H(x) - x",
+    "explanation": "The residual function, which is the difference between the underlying mapping H(x) and the input x"
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "latex": "F(x) := H(x) - x",
+    "explanation": "The residual function F(x) that the stacked layers are trying to approximate"
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "latex": "F(x) + x",
+    "explanation": "The original function H(x) rewritten as the residual function F(x) plus the input x"
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "latex": "y = F(x, \\{W_i\\}) + x",
+    "explanation": "The building block of the residual network, where y is the output, F is the residual mapping, and x is the input"
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "latex": "y = F(x, \\{W_i\\}) + W_sx",
+    "explanation": "The building block of the residual network with a linear projection Ws to match dimensions"
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "latex": "y = W_1x + x",
+    "explanation": "A simplified version of the building block with a single layer, similar to a linear layer"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "latex": "Attention(Q, K, V) = softmax\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V",
+    "explanation": "This formula computes the attention function, which calculates the weighted sum of the values based on the similarity between the queries and keys."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "latex": "\\frac{1}{\\sqrt{d_k}}",
+    "explanation": "This formula represents the scaling factor used to counteract the effect of large dot products in the attention function."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "latex": "q \\cdot k = \\sum_{i=1}^{d_k} q_i k_i",
+    "explanation": "This formula calculates the dot product of two vectors q and k, which is used to compute the similarity between them."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "latex": "Var(q \\cdot k) = d_k",
+    "explanation": "This formula represents the variance of the dot product of two vectors q and k, assuming their components are independent random variables with mean 0 and variance 1."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "latex": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)W O",
+    "explanation": "This formula computes the multi-head attention mechanism, which allows the model to jointly attend to information from different representation subspaces at different positions."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "latex": "headi = Attention(QW Q_i, KW K_i, V W V_i)",
+    "explanation": "This formula computes the attention mechanism for a single head, where the queries, keys, and values are projected using learned weight matrices."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "latex": "FFN(x) = max(0, xW1 + b1)W2 + b2",
+    "explanation": "This formula computes the position-wise feed-forward network, which applies two linear transformations with a ReLU activation in between to each position in the input sequence."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(n^2 \\cdot d)",
+    "explanation": "Computational complexity per layer for self-attention, where n is the sequence length and d is the representation dimension"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(n \\cdot d^2)",
+    "explanation": "Computational complexity per layer for recurrent layers, where n is the sequence length and d is the representation dimension"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(k \\cdot n \\cdot d^2)",
+    "explanation": "Computational complexity per layer for convolutional layers, where k is the kernel size, n is the sequence length, and d is the representation dimension"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(r \\cdot n \\cdot d)",
+    "explanation": "Computational complexity per layer for restricted self-attention, where r is the size of the neighborhood, n is the sequence length, and d is the representation dimension"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(1)",
+    "explanation": "Minimum number of sequential operations required for self-attention and convolutional layers"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(n)",
+    "explanation": "Minimum number of sequential operations required for recurrent layers"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(\\log_k(n))",
+    "explanation": "Maximum path length for convolutional layers, where k is the kernel size and n is the sequence length"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "O(n/r)",
+    "explanation": "Maximum path length for restricted self-attention, where n is the sequence length and r is the size of the neighborhood"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "PE(pos, 2i) = \\sin(pos/10000^{2i/d_{model}})",
+    "explanation": "Positional encoding function for even dimensions, where pos is the position, i is the dimension, and d_model is the dimension of the model"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "latex": "PE(pos, 2i+1) = \\cos(pos/10000^{2i/d_{model}})",
+    "explanation": "Positional encoding function for odd dimensions, where pos is the position, i is the dimension, and d_model is the dimension of the model"
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 8,
+    "latex": "P_{drop} = 0.1",
+    "explanation": "The dropout rate used in the model, which is the probability of dropping out a neuron during training."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 8,
+    "latex": "\\epsilon_{ls} = 0.1",
+    "explanation": "The label smoothing value, which controls the amount of smoothing applied to the labels during training."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 8,
+    "latex": "\\alpha = 0.6",
+    "explanation": "The length penalty used in beam search, which controls the trade-off between translation length and quality."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 1,
+    "latex": "\\hat{q}_\\phi(Z) := \\mathbb{E}_{p_{data}(X)} [q_\\phi(Z | X)]",
+    "explanation": "This equation defines the aggregated variational posterior, which is the expected value of the variational distribution over the latent variable Z, given the data X, under the empirical data distribution."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "latex": "DKL(q\\phi(Z \\mid X,S) \\mid\\mid p\\theta(Z \\mid X,S))",
+    "explanation": "This formula computes the Kullback-Leibler divergence between the variational distribution and the true posterior distribution, representing the variational gap."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "latex": "\\mu_P = \\int_\\Omega \\phi(u) P(du)",
+    "explanation": "This formula computes the mean embedding of a distribution P into a reproducing kernel Hilbert space, representing the distribution as a single point in the space."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "latex": "\\langle f(u), C_{uv} g(v) \\rangle_H = \\langle f \\otimes g, C_{uv} \\rangle_{H \\otimes K}",
+    "explanation": "This formula represents the joint distribution of two random variables as a linear map between reproducing kernel Hilbert spaces, allowing for the computation of expectations and covariances."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "latex": "\\widehat{HSIC}_n(P) = \\frac{1}{n^2} \\sum_{i,j} k(u_i, u_j) l(v_i, v_j) + \\frac{1}{n^4} \\sum_{i,j,k,l} k(u_i, u_j) l(v_k, v_l) - \\frac{2}{n^3} \\sum_{i,j,k} k(u_i, u_j) l(v_i, v_k)",
+    "explanation": "This formula estimates the Hilbert-Schmidt Independence Criterion (HSIC), a measure of dependence between two random variables, using a V-statistic and kernel functions."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 4,
+    "latex": "$DKL(q_{\\phi}(Z \\mid X,S) \\parallel p_{\\theta}(Z \\mid X,S)) = \\sum_{k} DKL(q_{\\phi}(z_k \\mid X,S) \\parallel p_{\\theta}(z_k \\mid X,S)) + E_{q_{\\phi}(Z\\mid X,S)} \\log \\frac{\\prod_{k} p_{\\theta}(z_k \\mid X,S)}{p_{\\theta}(Z \\mid X,S)}$",
+    "explanation": "This equation decomposes the variational gap, which measures the difference between the approximate posterior and the true posterior, into two terms: the sum of the KL divergences between the approximate and true conditionals for each variable, and a term that quantifies the misspecification of the mean-field assumption."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "latex": "$h_1 = \\tanh(W_1s + b_1)$",
+    "explanation": "This formula computes the output of the first layer of a neural network, where h1 is the output, W1 is the weight matrix, s is the input, b1 is the bias term, and tanh is the hyperbolic tangent activation function."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "latex": "$\\hat{y} = \\sigma(W_2h_1 + b_2) \\circ \\pi_H$",
+    "explanation": "This formula computes the predicted output of the neural network, where y_hat is the predicted output, sigma is the sigmoid activation function, W2 is the weight matrix, h1 is the output of the first layer, b2 is the bias term, pi_H is the advisory policy, and circ is the element-wise product operator."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "latex": "$y = \\frac{1}{1 + T\\hat{y}}$",
+    "explanation": "This formula does not appear to be present in the original text, however, the text does contain the formula $y = \\frac{1}{1T\\hat{y}}$ which seems to be a typo, a possible correction could be $y = \\frac{1}{1 + T\\hat{y}}$ or $y = 1 - T\\hat{y}$, but without more context it's hard to determine the correct formula, assuming the first correction, this formula computes the final output of the neural network, where y is the output, T is a term that is not clearly defined in the given text, and y_hat is the predicted output."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "latex": "$\\pi(a_2 | s_2) = 1$",
+    "explanation": "This formula specifies that the probability of taking action a2 in state s2 is 1, meaning the agent is forced to take action a2 when in state s2."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 6,
+    "latex": "100 - 54 \\times (-0.1)",
+    "explanation": "This formula calculates the cumulative reward obtained by the optimal policy, which is the reward for reaching the goal minus the sum of the rewards for each time step taken to reach the goal."
+  },
+  {
+    "source": "1810.04805.pdf",
+    "page": 6,
+    "latex": "$P_i = \\frac{e^{S \\cdot T_i}}{\\sum_{j} e^{S \\cdot T_j}}$",
+    "explanation": "This formula computes the probability of word i being the start of the answer span, by taking the dot product of the start vector S and the word embedding Ti, and then applying a softmax function over all words in the paragraph."
+  },
+  {
+    "source": "1810.04805.pdf",
+    "page": 6,
+    "latex": "$S \\cdot T_i + E \\cdot T_j$",
+    "explanation": "This formula computes the score of a candidate span from position i to position j, by taking the dot product of the start vector S and the word embedding Ti, and adding the dot product of the end vector E and the word embedding Tj."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 3,
+    "latex": "$E[\u2225f\u2032(x\u22c6; S)\u22252_{2}] \u2264\u03c32$",
+    "explanation": "This formula computes the expected value of the squared norm of the subgradient of the function f at the optimal point x\u22c6, which is bounded by a constant \u03c32."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 3,
+    "latex": "$E[\u2225f\u2032(x; S)\u22252] \u2264Gbig(dist(x, X \u22c6))$",
+    "explanation": "This formula computes the expected value of the squared norm of the subgradient of the function f at point x, which is bounded by a non-decreasing function Gbig of the distance between x and the optimal solution set X \u22c6."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 3,
+    "latex": "$E[\u2202f(x; S)] = \u2202F(x)$",
+    "explanation": "This formula computes the expected value of the subgradient of the function f at point x, which is equal to the subgradient of the function F at point x."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$f\u2032(x; s) \u2208\u2202f(x; s)$",
+    "explanation": "This formula indicates that the derivative of the function f with respect to x, given a parameter s, is an element of the subdifferential of f at point x and s, which represents the set of all possible subgradients of f at that point."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$fx(y; s) \u2265inf_{z\u2208X} f(z; s)$",
+    "explanation": "This formula states that the model fx, evaluated at y and given a parameter s, is greater than or equal to the infimum (minimum value) of the function f over all possible values of z in the set X, given the same parameter s."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$fx(y; s) := max{f(x; s) + \u27e8f\u2032(x; s), y \u2212x\u27e9, inf_{z\u2208X} f(z; s)}$",
+    "explanation": "This formula defines a truncated model fx, which is the maximum of two values: the linear approximation of f at x given s, plus the inner product of the derivative of f at x given s and the difference between y and x, or the minimum value of f over all z in X given s."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$inf_{z\u2208X} f(z; s) = 0$",
+    "explanation": "This formula indicates that the minimum value of the function f over all z in X, given a parameter s, is 0, which is the case for certain statistical and machine learning models like linear regression and logistic regression."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$x\u03b1 := argmin_{x\u2208X} {fx0(x; s) + \\frac{1}{2\u03b1} \u2225x \u2212x0\u2225^2}$",
+    "explanation": "This formula defines x\u03b1 as the value of x in X that minimizes the sum of the model fx0 evaluated at x and given s, and the squared Euclidean distance between x and x0, scaled by 1/(2\u03b1)."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$f(x\u03b1; s) \u2264fx0(x\u03b1; s) + \\frac{1}{2\u03b1} \u2225x\u03b1 \u2212x0\u2225^2 + C(s)\u03b1$",
+    "explanation": "This formula provides an upper bound on the value of the function f at x\u03b1 given s, in terms of the model fx0 evaluated at x\u03b1, the squared distance between x\u03b1 and x0, and an additional term that depends on the parameter s and the function C."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$xi_\u03b1 := argmin_{y\u2208X} {fi_{i-1}x(y) + \\frac{1}{2\u03b1} \u2225y \u2212x\u2225^2}$",
+    "explanation": "This formula defines xi\u03b1 as the value of y in X that minimizes the sum of the model fi-1x evaluated at y and the squared Euclidean distance between y and x, scaled by 1/(2\u03b1)."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "latex": "$fi_x(y) := max{fi_{i-1}x(y; s), f(xi_\u03b1; s) + \u27e8f\u2032(xi_\u03b1; s), y \u2212xi_\u03b1\u27e9}$",
+    "explanation": "This formula defines the model fi_x as the maximum of two values: the previous model fi-1x evaluated at y and given s, or the linear approximation of f at xi\u03b1 given s, plus the inner product of the derivative of f at xi\u03b1 given s and the difference between y and xi\u03b1."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "O(\\|f'(x_0; s)\\|^2)",
+    "explanation": "The number of iterations to achieve a solution, which is bounded by the square of the norm of the derivative of the function f at x0"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "P \\sum_{k} \\alpha_k^2 < \\infty",
+    "explanation": "A condition on the stepsize sequence, where the sum of the squares of the stepsizes is finite with probability 1"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "\\sup_k \\text{dist}(x_k, X^\\star) < \\infty",
+    "explanation": "The stability condition, where the supremum of the distance between the iterates and the optimal set is finite with probability 1"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "\\mathbb{E} \\|f'(x; S)\\|^2 \\leq C_0 + C_1 \\text{dist}(x, X^\\star)^2",
+    "explanation": "A condition on the expected norm of the gradient, which is bounded by a quadratic function of the distance to the optimal set"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "F(x) = \\frac{1}{4}x^4",
+    "explanation": "An example objective function, which is a quartic function"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "x_{k+1} = x_k - \\alpha_k F'(x_k)",
+    "explanation": "The gradient method update rule, where the next iterate is the current iterate minus the product of the stepsize and the gradient"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "|x_k| \\geq 2^k |x_1|",
+    "explanation": "A condition on the growth of the iterates, where the absolute value of the k-th iterate is greater than or equal to 2 to the power of k times the absolute value of the first iterate"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "F(x) = \\frac{1}{2}x^2",
+    "explanation": "An example objective function, which is a quadratic function"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "x_{k+1} = (1 - \\alpha_k) x_k",
+    "explanation": "The gradient method update rule for a quadratic function, where the next iterate is the current iterate times one minus the stepsize"
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 7,
+    "latex": "|x_{k+1}| \\geq 2 |x_k|",
+    "explanation": "A condition on the growth of the iterates, where the absolute value of the next iterate is greater than or equal to twice the absolute value of the current iterate"
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "latex": "$f : \\mathbb{R}^d \\rightarrow \\mathbb{R}^{|C|}$",
+    "explanation": "a mapping function that takes a word vector of dimension d and maps it to a vector of concepts in the set C"
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "latex": "$rep(i, c) = P(c|i) \\cdot P(i|c)$",
+    "explanation": "the representativeness of an instance i for a concept c, calculated as the product of the probability of concept c given instance i and the probability of instance i given concept c"
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "latex": "$\\log rep(i, c) - \\log P(i, c) = PMI(i, c)$",
+    "explanation": "the pointwise mutual information between an instance i and a concept c, calculated by taking the logarithm of the representativeness score and subtracting the logarithm of the probability of the instance and concept co-occurring"
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "latex": "$L_t(\\theta) = \\hat{E}_t[L_c(t(\\theta)) + c_1L_v(t(\\theta)) + c_2S[\\pi_\\theta](s_t)]$",
+    "explanation": "This formula computes the total loss for the policy at time step t, which is a combination of the clipped surrogate objective, the value function loss, and the entropy term."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "latex": "$L_c(t(\\theta)) = \\min(r_t(\\theta)\\hat{A}_t, \\text{clip}(r_t(\\theta), 1-\\epsilon, 1+\\epsilon)\\hat{A}_t)$",
+    "explanation": "This formula computes the clipped surrogate objective, which is the minimum between the advantage estimate and the clipped ratio of the new policy to the old policy, multiplied by the advantage estimate."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "latex": "$L_v(t(\\theta)) = (V_\\theta(s_t) - V_{\\text{targ}})^2$",
+    "explanation": "This formula computes the value function loss, which is the squared difference between the predicted value and the target value."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "latex": "$r_t(\\theta) = \\frac{\\pi_\\theta(a_t|s_t)}{\\pi_{\\theta_{\\text{old}}}(a_t|s_t)}$",
+    "explanation": "This formula computes the ratio of the new policy to the old policy, which is used in the clipped surrogate objective."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 3,
+    "latex": "L_{Oz} = \\frac{\\sqrt{\\epsilon}}{N^{3/2}}",
+    "explanation": "The Ozmidov length, which gives the smallest scale influenced by buoyancy, calculated using the turbulence dissipation rate and the buoyancy frequency"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 3,
+    "latex": "L_{b} \\sim 1.2 \\, \\text{m}",
+    "explanation": "The buoyancy length scale, which is a measure of the length scale at which buoyancy effects become important, estimated to be around 1.2 meters"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 3,
+    "latex": "L = \\frac{u_{*}^{3}}{\\kappa g / \\Theta_{0} \\cdot \\partial \\Theta / \\partial z}",
+    "explanation": "The Obukhov length, which is a measure of the length scale at which buoyancy forces become important, calculated using the friction velocity, the von Karman constant, the acceleration due to gravity, and the potential temperature gradient"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 3,
+    "latex": "N = \\sqrt{\\frac{g}{\\Theta_{0}} \\cdot \\frac{\\partial \\Theta}{\\partial z}}",
+    "explanation": "The buoyancy frequency, which is a measure of the frequency at which a fluid parcel oscillates when displaced from its equilibrium position, calculated using the acceleration due to gravity, the potential temperature, and the potential temperature gradient"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "latex": "$\\nabla\\cdot u = 0$",
+    "explanation": "This equation represents the conservation of mass, stating that the divergence of the velocity field is zero, meaning that the fluid is incompressible."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial u}{\\partial t} + u \\cdot \\nabla u = -\\frac{1}{\\rho}\\nabla\\pi + \\nu\\nabla^2u -i\\frac{1}{\\rho}\\frac{dP}{dx} + kB$",
+    "explanation": "This is the Navier-Stokes equation, which describes the motion of a fluid in terms of its velocity, pressure, and viscosity, including the effects of buoyancy and a constant pressure gradient."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial T}{\\partial t} + u \\cdot \\nabla T = \\frac{L_v}{c_p}C_d + \\nu_T\\nabla^2T$",
+    "explanation": "This equation represents the transport of temperature, including the effects of conduction, convection, and latent heat release due to condensation."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial q_v}{\\partial t} + u \\cdot \\nabla q_v = -C_d + \\nu_v\\nabla^2q_v$",
+    "explanation": "This equation describes the transport of water vapor, including the effects of convection, diffusion, and condensation."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "latex": "$\\frac{\\partial q_l}{\\partial t} + u \\cdot \\nabla q_l = C_d + \\nu_v\\nabla^2q_l$",
+    "explanation": "This equation represents the transport of liquid water, including the effects of convection, diffusion, and condensation."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "latex": "$B \\equiv g\\left(\\frac{T - T_0}{T_0} + \\epsilon(q_v - q_{v0}) - q_l\\right)$",
+    "explanation": "This equation defines the buoyancy, which is a measure of the upward or downward force exerted on a fluid parcel due to differences in temperature and humidity compared to its surroundings."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$\\frac{1}{\\beta} = 0$",
+    "explanation": "Represents the condition when there is no latent heat flux, meaning the air is completely unsaturated"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$\\beta = f(\\delta_f)$",
+    "explanation": "Describes the relationship between the Bowen ratio and the saturation interface"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$\\beta = \\beta_e$",
+    "explanation": "Represents the equilibrium Bowen ratio, which is the ratio between sensible and latent heat fluxes when the air is completely saturated"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$\\beta_e = \\frac{c_p}{L_v} \\cdot \\frac{1}{\\frac{\\partial q_{sat}}{\\partial T}}$",
+    "explanation": "Calculates the equilibrium Bowen ratio based on the specific heat capacity, latent heat of vaporization, and the derivative of saturated specific humidity with respect to temperature"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$T_\\tau(z, t) = -\\frac{H_s}{\\rho c_p u_\\tau}$",
+    "explanation": "Defines the instantaneous friction temperature, which is a measure of the temperature fluctuation caused by the wall-shear stress"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$T_\\tau(z, t) = -\\frac{H_g}{\\rho c_p u_\\tau (1 + \\frac{1}{\\beta})}$",
+    "explanation": "Describes the friction temperature in terms of the ground heat flux, air density, specific heat capacity, friction velocity, and the Bowen ratio"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$q_\\tau(z, t) = -\\frac{H_l}{\\rho L_v u_\\tau}$",
+    "explanation": "Defines the instantaneous water vapor flux, which is a measure of the water vapor fluctuation caused by the wall-shear stress"
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 8,
+    "latex": "$q_\\tau(z, t) = -\\frac{H_g}{\\rho L_v u_\\tau (\\beta + 1)}$",
+    "explanation": "Describes the water vapor flux in terms of the ground heat flux, air density, latent heat of vaporization, friction velocity, and the Bowen ratio"
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 6,
+    "latex": "J_{stage2} = Average\\{(h_k-o_k)+o_k|o_k \\in P_k\\}",
+    "explanation": "This formula computes the two stages-denoised hand trajectory by transforming the hand-object relative offsets in the denoised spatial relation."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 30,
+    "latex": "n ~ Normal(0, 0.5)",
+    "explanation": "This formula describes a normal distribution with a mean of 0 and a standard deviation of 0.5, which is used to generate Gaussian noise."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 30,
+    "latex": "n ~ Beta(8, 2) * 0.3",
+    "explanation": "This formula describes a beta distribution with parameters 8 and 2, scaled by a factor of 0.3, which is used to generate noise from a beta distribution."
+  }
+]

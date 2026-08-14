@@ -1,0 +1,26 @@
+# Pinned to the versions the reported results were produced with.
+
+# --- LangChain: loading, chunking, vector-store glue ---
+langchain==0.3.0
+langchain-core==0.3.0
+langchain-community==0.3.0
+langchain-text-splitters==0.3.0
+langchain-huggingface==0.1.0
+langchain-qdrant==0.1.4
+
+# --- retrieval: hybrid dense + BM25 store, cross-encoder reranker ---
+qdrant-client==1.11.0
+fastembed==0.8.0
+sentence-transformers==3.0.1
+transformers==4.44.2
+torch==2.2.2
+
+# --- PDF handling ---
+pypdf==4.3.1          # PyPDFLoader text extraction (ingestion.py)
+pymupdf==1.28.2       # page text + page->PNG rendering (enrich.py)
+
+# --- significance testing (analyze_significance.py) ---
+scipy==1.17.1
+
+# --- enrichment LLM ---
+groq==0.37.1

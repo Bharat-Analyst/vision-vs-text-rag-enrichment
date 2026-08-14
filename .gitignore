@@ -1,0 +1,46 @@
+# ---- secrets ----
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+credentials.json
+
+# ---- vector stores (rebuildable; ~85MB each) ----
+# covers qdrant_none/ qdrant_text/ qdrant_vision/
+# and qdrant_text_tables/ qdrant_vision_tables/ qdrant_storage/
+qdrant_*/
+_tmp_store_*/
+
+# ---- corpus PDFs (see corpus.md for the paper list + arXiv IDs) ----
+corpus/*.pdf
+
+# ---- python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ---- model / HF caches ----
+.cache/
+models/
+
+# ---- os / editor ----
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# ---- local tooling ----
+.claude/
+
+# ---- pipeline runtime artifacts ----
+pipeline.log
+.pipeline_complete
+cron_tcc_test.marker

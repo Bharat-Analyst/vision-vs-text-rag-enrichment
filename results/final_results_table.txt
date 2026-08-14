@@ -1,0 +1,63 @@
+==========================================================================
+  FINAL RESULTS — 180 golden questions, identical set for every arm
+==========================================================================
+
+==========================================================================
+  EXPERIMENT 1: FORMULA ENRICHMENT — HIT_RATE by question type
+==========================================================================
+  TYPE                    none          text        vision
+  --------------------------------------------------------
+  EASY_FORMULA           0.625         0.625         0.667
+  HARD_FORMULA           0.674         0.761         0.761   <- targeted
+  TABLE                  0.400         0.429         0.400
+  PROSE                  0.440         0.440         0.427
+  ALL                    0.517         0.544         0.539
+
+==========================================================================
+  EXPERIMENT 1: FORMULA ENRICHMENT — MRR by question type
+==========================================================================
+  TYPE                    none          text        vision
+  --------------------------------------------------------
+  EASY_FORMULA           0.479         0.479         0.528
+  HARD_FORMULA           0.558         0.652         0.630   <- targeted
+  TABLE                  0.338         0.352         0.338
+  PROSE                  0.356         0.349         0.351
+  ALL                    0.420         0.444         0.444
+
+==========================================================================
+  EXPERIMENT 2: TABLE ENRICHMENT — HIT_RATE by question type
+==========================================================================
+  TYPE                    none   text_tables vision_tables
+  --------------------------------------------------------
+  EASY_FORMULA           0.625         0.625         0.625
+  HARD_FORMULA           0.674         0.674         0.674
+  TABLE                  0.400         0.600         0.600   <- targeted
+  PROSE                  0.440         0.440         0.427
+  ALL                    0.517         0.556         0.550
+
+==========================================================================
+  EXPERIMENT 2: TABLE ENRICHMENT — MRR by question type
+==========================================================================
+  TYPE                    none   text_tables vision_tables
+  --------------------------------------------------------
+  EASY_FORMULA           0.479         0.479         0.479
+  HARD_FORMULA           0.558         0.558         0.558
+  TABLE                  0.338         0.533         0.533   <- targeted
+  PROSE                  0.356         0.356         0.351
+  ALL                    0.420         0.458         0.457
+
+==========================================================================
+  READING THE RESULT
+==========================================================================
+    formula enrichment on HARD_FORMULA (text)    0.674 -> 0.761  (Δ +0.087)
+    formula enrichment on HARD_FORMULA (vision)  0.674 -> 0.761  (Δ +0.087)
+    table enrichment on TABLE (text)             0.400 -> 0.600  (Δ +0.200)
+    table enrichment on TABLE (vision)           0.400 -> 0.600  (Δ +0.200)
+
+    PROSE is the untouched control in both experiments — it should
+    not move. Each experiment's non-targeted types are controls too:
+    formula enrichment must not move TABLE, and vice versa.
+
+    Hit rates are NOT evidence of significance on their own.
+    See significance_report.txt (python analyze_significance.py).
+==========================================================================

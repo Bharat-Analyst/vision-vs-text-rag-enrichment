@@ -1,0 +1,27 @@
+{
+  "EASY_FORMULA": {
+    "n": 24,
+    "hit_rate": 0.7083,
+    "mrr": 0.5625
+  },
+  "HARD_FORMULA": {
+    "n": 46,
+    "hit_rate": 0.7174,
+    "mrr": 0.587
+  },
+  "TABLE": {
+    "n": 35,
+    "hit_rate": 0.4,
+    "mrr": 0.3381
+  },
+  "PROSE": {
+    "n": 75,
+    "hit_rate": 0.4533,
+    "mrr": 0.3556
+  },
+  "ALL": {
+    "n": 180,
+    "hit_rate": 0.5444,
+    "mrr": 0.4389
+  }
+}

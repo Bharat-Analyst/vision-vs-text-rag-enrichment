@@ -1,0 +1,108 @@
+==============================================================================
+  SIGNIFICANCE ANALYSIS — paired tests over the golden set
+  180 questions, 10000 bootstrap resamples, seed=0
+==============================================================================
+
+  ### EXPERIMENT: FORMULA ENRICHMENT
+
+  NONE vs VISION
+  --------------------------------------------------------------------------
+  TYPE              n        hit_none      hit_vision        Δ   b   c        p   95% CI
+  EASY_FORMULA     24           0.625           0.667   +0.042   0   1   1.0000   [+0.000, +0.125]
+  HARD_FORMULA     46           0.674           0.761   +0.087   0   4   0.1250   [+0.022, +0.174]
+  TABLE            35           0.400           0.400   +0.000   0   0   1.0000   [+0.000, +0.000]
+  PROSE            75           0.440           0.427   -0.013   1   0   1.0000   [-0.040, +0.000]
+  ALL             180           0.517           0.539   +0.022   1   5   0.2188   [+0.000, +0.050]
+
+  NONE vs TEXT
+  --------------------------------------------------------------------------
+  TYPE              n        hit_none        hit_text        Δ   b   c        p   95% CI
+  EASY_FORMULA     24           0.625           0.625   +0.000   1   1   1.0000   [-0.125, +0.125]
+  HARD_FORMULA     46           0.674           0.761   +0.087   0   4   0.1250   [+0.022, +0.174]
+  TABLE            35           0.400           0.429   +0.029   0   1   1.0000   [+0.000, +0.086]
+  PROSE            75           0.440           0.440   +0.000   1   1   1.0000   [-0.040, +0.040]
+  ALL             180           0.517           0.544   +0.028   2   7   0.1797   [-0.006, +0.061]
+
+  TEXT vs VISION
+  --------------------------------------------------------------------------
+  TYPE              n        hit_text      hit_vision        Δ   b   c        p   95% CI
+  EASY_FORMULA     24           0.625           0.667   +0.042   0   1   1.0000   [+0.000, +0.125]
+  HARD_FORMULA     46           0.761           0.761   +0.000   1   1   1.0000   [-0.065, +0.065]
+  TABLE            35           0.429           0.400   -0.029   1   0   1.0000   [-0.086, +0.000]
+  PROSE            75           0.440           0.427   -0.013   1   0   1.0000   [-0.040, +0.000]
+  ALL             180           0.544           0.539   -0.006   3   2   1.0000   [-0.028, +0.017]
+
+  ### EXPERIMENT: TABLE ENRICHMENT
+
+  NONE vs VISION_TABLES
+  --------------------------------------------------------------------------
+  TYPE              n        hit_none  hit_vision_tables        Δ   b   c        p   95% CI
+  EASY_FORMULA     24           0.625           0.625   +0.000   0   0   1.0000   [+0.000, +0.000]
+  HARD_FORMULA     46           0.674           0.674   +0.000   0   0   1.0000   [+0.000, +0.000]
+  TABLE            35           0.400           0.600   +0.200   0   7   0.0156*  [+0.086, +0.343]
+  PROSE            75           0.440           0.427   -0.013   1   0   1.0000   [-0.040, +0.000]
+  ALL             180           0.517           0.550   +0.033   1   7   0.0703   [+0.006, +0.067]
+
+  NONE vs TEXT_TABLES
+  --------------------------------------------------------------------------
+  TYPE              n        hit_none  hit_text_tables        Δ   b   c        p   95% CI
+  EASY_FORMULA     24           0.625           0.625   +0.000   0   0   1.0000   [+0.000, +0.000]
+  HARD_FORMULA     46           0.674           0.674   +0.000   0   0   1.0000   [+0.000, +0.000]
+  TABLE            35           0.400           0.600   +0.200   0   7   0.0156*  [+0.086, +0.343]
+  PROSE            75           0.440           0.440   +0.000   0   0   1.0000   [+0.000, +0.000]
+  ALL             180           0.517           0.556   +0.039   0   7   0.0156*  [+0.011, +0.072]
+
+  TEXT_TABLES vs VISION_TABLES
+  --------------------------------------------------------------------------
+  TYPE              n  hit_text_tables  hit_vision_tables        Δ   b   c        p   95% CI
+  EASY_FORMULA     24           0.625           0.625   +0.000   0   0   1.0000   [+0.000, +0.000]
+  HARD_FORMULA     46           0.674           0.674   +0.000   0   0   1.0000   [+0.000, +0.000]
+  TABLE            35           0.600           0.600   +0.000   1   1   1.0000   [-0.086, +0.086]
+  PROSE            75           0.440           0.427   -0.013   1   0   1.0000   [-0.040, +0.000]
+  ALL             180           0.556           0.550   -0.006   2   1   1.0000   [-0.028, +0.011]
+
+==============================================================================
+  LEGEND
+==============================================================================
+    b   = questions the FIRST variant hit and the second missed
+    c   = questions the SECOND variant hit and the first missed
+    p   = exact McNemar two-sided p-value over the b+c discordant pairs
+    *   = p < 0.05
+    CI  = 95% bootstrap percentile interval on the hit-rate difference;
+          an interval containing 0.000 means the sign is not established
+
+    Questions both variants hit, or both miss, are uninformative about
+    which is better — only b and c carry evidence. That is why p can be
+    large even when the hit-rate difference looks sizeable.
+
+  WARNING — do not read the bootstrap CI as a second significance test.
+    The CI and McNemar answer different questions, and on discordant
+    counts this small the CI is the less trustworthy of the two.
+
+    Quote McNemar. The CI is reported for effect size only.
+
+==============================================================================
+  RESTRICTED ANALYSIS — questions whose target page was actually enriched
+==============================================================================
+
+  none vs vision, restricted to the 86 questions targeting an enriched page
+    (54 of 54 in-scope pages enriched = 100% coverage)
+    hit_none = 0.570   hit_vision = 0.628   Δ = +0.058   (b=0, c=5, p=0.0625)
+    full-set Δ was +0.022 — the same 5 net flips spread over all 180 questions
+
+  none vs text, restricted to the 86 questions targeting an enriched page
+    (54 of 54 in-scope pages enriched = 100% coverage)
+    hit_none = 0.570   hit_text = 0.628   Δ = +0.058   (b=1, c=6, p=0.1250)
+    full-set Δ was +0.028 — the same 5 net flips spread over all 180 questions
+
+  none vs vision_tables, restricted to the 39 questions targeting an enriched page
+    (31 of 31 in-scope pages enriched = 100% coverage)
+    hit_none = 0.410   hit_vision_tables = 0.590   Δ = +0.179   (b=0, c=7, p=0.0156)
+    full-set Δ was +0.033 — the same 7 net flips spread over all 180 questions
+
+  none vs text_tables, restricted to the 39 questions targeting an enriched page
+    (31 of 31 in-scope pages enriched = 100% coverage)
+    hit_none = 0.410   hit_text_tables = 0.590   Δ = +0.179   (b=0, c=7, p=0.0156)
+    full-set Δ was +0.039 — the same 7 net flips spread over all 180 questions
+
+==============================================================================

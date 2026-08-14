@@ -1,0 +1,71 @@
+==============================================================================
+  SIGNIFICANCE ANALYSIS — paired tests over the golden set
+  180 questions, 10000 bootstrap resamples, seed=0
+==============================================================================
+
+  NONE vs VISION
+  --------------------------------------------------------------------------
+  TYPE              n    hit_none  hit_vision        Δ   b   c        p   95% CI
+  EASY_FORMULA     24       0.625       0.708   +0.083   0   2   0.5000   [+0.000, +0.208]
+  HARD_FORMULA     46       0.674       0.717   +0.043   0   2   0.5000   [+0.000, +0.109]
+  TABLE            35       0.400       0.400   +0.000   0   0   1.0000   [+0.000, +0.000]
+  PROSE            75       0.440       0.453   +0.013   0   1   1.0000   [+0.000, +0.040]
+  ALL             180       0.517       0.544   +0.028   0   5   0.0625   [+0.006, +0.056]
+
+  NONE vs TEXT
+  --------------------------------------------------------------------------
+  TYPE              n    hit_none    hit_text        Δ   b   c        p   95% CI
+  EASY_FORMULA     24       0.625       0.667   +0.042   0   1   1.0000   [+0.000, +0.125]
+  HARD_FORMULA     46       0.674       0.674   +0.000   0   0   1.0000   [+0.000, +0.000]
+  TABLE            35       0.400       0.400   +0.000   0   0   1.0000   [+0.000, +0.000]
+  PROSE            75       0.440       0.440   +0.000   0   0   1.0000   [+0.000, +0.000]
+  ALL             180       0.517       0.522   +0.006   0   1   1.0000   [+0.000, +0.017]
+
+  TEXT vs VISION
+  --------------------------------------------------------------------------
+  TYPE              n    hit_text  hit_vision        Δ   b   c        p   95% CI
+  EASY_FORMULA     24       0.667       0.708   +0.042   0   1   1.0000   [+0.000, +0.125]
+  HARD_FORMULA     46       0.674       0.717   +0.043   0   2   0.5000   [+0.000, +0.109]
+  TABLE            35       0.400       0.400   +0.000   0   0   1.0000   [+0.000, +0.000]
+  PROSE            75       0.440       0.453   +0.013   0   1   1.0000   [+0.000, +0.040]
+  ALL             180       0.522       0.544   +0.022   0   4   0.1250   [+0.006, +0.044]
+
+==============================================================================
+  LEGEND
+==============================================================================
+    b   = questions the FIRST variant hit and the second missed
+    c   = questions the SECOND variant hit and the first missed
+    p   = exact McNemar two-sided p-value over the b+c discordant pairs
+    *   = p < 0.05
+    CI  = 95% bootstrap percentile interval on the hit-rate difference;
+          an interval containing 0.000 means the sign is not established
+
+    Questions both variants hit, or both miss, are uninformative about
+    which is better — only b and c carry evidence. That is why p can be
+    large even when the hit-rate difference looks sizeable.
+
+  WARNING — do not read the bootstrap CI as a second significance test.
+    Here b=0 in every comparison: no variant ever lost a question another
+    won. The per-question difference is therefore >= 0 for every question,
+    so a resample can only produce a difference of 0 when it happens to
+    exclude ALL discordant questions. With 5 discordant out of 180 that
+    happens in roughly (175/180)^180 ~ 0.7% of resamples — under 2.5%, so
+    the interval's lower bound sits above zero automatically. That is an
+    artifact of a one-sided, low-count statistic, NOT independent evidence.
+    McNemar is the test to quote. The CI is reported for effect size only.
+
+==============================================================================
+  RESTRICTED ANALYSIS — questions whose target page was actually enriched
+==============================================================================
+
+  none vs vision, restricted to the 47 questions targeting an enriched page
+    (30 pages enriched out of 132 targeted = 23% coverage)
+    hit_none = 0.638   hit_vision = 0.723   Δ = +0.085   (b=0, c=4, p=0.1250)
+    full-set Δ was +0.028 — the same 4 flips spread over all 180 questions
+
+  none vs text, restricted to the 51 questions targeting an enriched page
+    (33 pages enriched out of 132 targeted = 25% coverage)
+    hit_none = 0.529   hit_text = 0.549   Δ = +0.020   (b=0, c=1, p=1.0000)
+    full-set Δ was +0.006 — the same 1 flips spread over all 180 questions
+
+==============================================================================

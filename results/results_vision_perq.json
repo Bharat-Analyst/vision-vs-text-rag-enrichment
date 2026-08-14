@@ -1,0 +1,1442 @@
+[
+  {
+    "idx": 0,
+    "paper": "1312.5602v1.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 1,
+    "paper": "1312.5602v1.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 2,
+    "paper": "1312.5602v1.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 3,
+    "paper": "1312.5602v1.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 4,
+    "paper": "1312.5602v1.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 5,
+    "paper": "1312.5602v1.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 6,
+    "paper": "1312.6114.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 7,
+    "paper": "1312.6114.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 8,
+    "paper": "1312.6114.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 9,
+    "paper": "1312.6114.pdf",
+    "page": 5,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 10,
+    "paper": "1312.6114.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 11,
+    "paper": "1312.6114.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 12,
+    "paper": "1406.2661.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 13,
+    "paper": "1406.2661.pdf",
+    "page": 4,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 14,
+    "paper": "1406.2661.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 15,
+    "paper": "1406.2661.pdf",
+    "page": 5,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 16,
+    "paper": "1406.2661.pdf",
+    "page": 6,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 17,
+    "paper": "1406.2661.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 18,
+    "paper": "1412.6980.pdf",
+    "page": 2,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 19,
+    "paper": "1412.6980.pdf",
+    "page": 2,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 20,
+    "paper": "1412.6980.pdf",
+    "page": 2,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 21,
+    "paper": "1412.6980.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 22,
+    "paper": "1412.6980.pdf",
+    "page": 8,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 23,
+    "paper": "1412.6980.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 24,
+    "paper": "1502.03167v3.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 25,
+    "paper": "1502.03167v3.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 26,
+    "paper": "1502.03167v3.pdf",
+    "page": 4,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 27,
+    "paper": "1502.03167v3.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 28,
+    "paper": "1502.03167v3.pdf",
+    "page": 7,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 29,
+    "paper": "1502.03167v3.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 30,
+    "paper": "1506.01230v2.pdf",
+    "page": 6,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 31,
+    "paper": "1506.01230v2.pdf",
+    "page": 2,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 32,
+    "paper": "1506.01230v2.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 33,
+    "paper": "1506.01230v2.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 34,
+    "paper": "1506.01230v2.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 35,
+    "paper": "1506.01230v2.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 36,
+    "paper": "1512.00242v1.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 37,
+    "paper": "1512.00242v1.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 38,
+    "paper": "1512.00242v1.pdf",
+    "page": 5,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 39,
+    "paper": "1512.00242v1.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 40,
+    "paper": "1512.00242v1.pdf",
+    "page": 10,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 41,
+    "paper": "1512.00242v1.pdf",
+    "page": 11,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 42,
+    "paper": "1512.03385.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 43,
+    "paper": "1512.03385.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 44,
+    "paper": "1512.03385.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 45,
+    "paper": "1512.03385.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 46,
+    "paper": "1512.03385.pdf",
+    "page": 6,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 47,
+    "paper": "1512.03385.pdf",
+    "page": 6,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 48,
+    "paper": "1706.03762.pdf",
+    "page": 4,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 49,
+    "paper": "1706.03762.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 50,
+    "paper": "1706.03762.pdf",
+    "page": 6,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 51,
+    "paper": "1706.03762.pdf",
+    "page": 7,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 52,
+    "paper": "1706.03762.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 53,
+    "paper": "1706.03762.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 54,
+    "paper": "1803.05649v2.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 55,
+    "paper": "1803.05649v2.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 56,
+    "paper": "1803.05649v2.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 57,
+    "paper": "1803.05649v2.pdf",
+    "page": 12,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 58,
+    "paper": "1803.05649v2.pdf",
+    "page": 9,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 59,
+    "paper": "1803.05649v2.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 60,
+    "paper": "1805.08672v4.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 61,
+    "paper": "1805.08672v4.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 62,
+    "paper": "1805.08672v4.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 63,
+    "paper": "1805.08672v4.pdf",
+    "page": 7,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 64,
+    "paper": "1805.08672v4.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 65,
+    "paper": "1805.08672v4.pdf",
+    "page": 8,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 66,
+    "paper": "1808.04096v1.pdf",
+    "page": 3,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 67,
+    "paper": "1808.04096v1.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 68,
+    "paper": "1808.04096v1.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 69,
+    "paper": "1808.04096v1.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 70,
+    "paper": "1808.04096v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 71,
+    "paper": "1808.04096v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 72,
+    "paper": "1810.04805.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 73,
+    "paper": "1810.04805.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 74,
+    "paper": "1810.04805.pdf",
+    "page": 2,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 75,
+    "paper": "1810.04805.pdf",
+    "page": 6,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 76,
+    "paper": "1810.04805.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 77,
+    "paper": "1810.04805.pdf",
+    "page": 9,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 78,
+    "paper": "1810.05633v2.pdf",
+    "page": 2,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 79,
+    "paper": "1810.05633v2.pdf",
+    "page": 8,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 80,
+    "paper": "1810.05633v2.pdf",
+    "page": 6,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 81,
+    "paper": "1810.05633v2.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 82,
+    "paper": "1810.05633v2.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 83,
+    "paper": "1810.05633v2.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 84,
+    "paper": "1904.01500v1.pdf",
+    "page": 2,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 85,
+    "paper": "1904.01500v1.pdf",
+    "page": 4,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 86,
+    "paper": "1904.01500v1.pdf",
+    "page": 2,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 87,
+    "paper": "1904.01500v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 88,
+    "paper": "1904.01500v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 89,
+    "paper": "1904.01500v1.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 90,
+    "paper": "2008.06239v2.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 91,
+    "paper": "2008.06239v2.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 92,
+    "paper": "2008.06239v2.pdf",
+    "page": 9,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 93,
+    "paper": "2008.06239v2.pdf",
+    "page": 9,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 94,
+    "paper": "2008.06239v2.pdf",
+    "page": 10,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 95,
+    "paper": "2008.06239v2.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 96,
+    "paper": "2009.08438v2.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 97,
+    "paper": "2009.08438v2.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 98,
+    "paper": "2009.08438v2.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 99,
+    "paper": "2009.08438v2.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 100,
+    "paper": "2009.08438v2.pdf",
+    "page": 7,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 101,
+    "paper": "2009.08438v2.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 102,
+    "paper": "2012.04128v1.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 103,
+    "paper": "2012.04128v1.pdf",
+    "page": 4,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 104,
+    "paper": "2012.04128v1.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 105,
+    "paper": "2012.04128v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 106,
+    "paper": "2012.04128v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 107,
+    "paper": "2012.04128v1.pdf",
+    "page": 8,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 108,
+    "paper": "2103.10093v1.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 109,
+    "paper": "2103.10093v1.pdf",
+    "page": 2,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 110,
+    "paper": "2103.10093v1.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 111,
+    "paper": "2103.10093v1.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 112,
+    "paper": "2103.10093v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 113,
+    "paper": "2103.10093v1.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 114,
+    "paper": "2104.09630v2.pdf",
+    "page": 7,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 115,
+    "paper": "2104.09630v2.pdf",
+    "page": 7,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 116,
+    "paper": "2104.09630v2.pdf",
+    "page": 9,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 117,
+    "paper": "2104.09630v2.pdf",
+    "page": 9,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 118,
+    "paper": "2104.09630v2.pdf",
+    "page": 21,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 119,
+    "paper": "2104.09630v2.pdf",
+    "page": 26,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 120,
+    "paper": "2105.02723v1.pdf",
+    "page": 2,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 121,
+    "paper": "2105.02723v1.pdf",
+    "page": 2,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 122,
+    "paper": "2105.02723v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 123,
+    "paper": "2105.02723v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 124,
+    "paper": "2105.02723v1.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 125,
+    "paper": "2105.02723v1.pdf",
+    "page": 2,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 126,
+    "paper": "2106.06828v1.pdf",
+    "page": 5,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 127,
+    "paper": "2106.06828v1.pdf",
+    "page": 5,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 128,
+    "paper": "2106.06828v1.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 129,
+    "paper": "2106.06828v1.pdf",
+    "page": 7,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 130,
+    "paper": "2106.06828v1.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 131,
+    "paper": "2106.06828v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 132,
+    "paper": "2106.08254v2.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 133,
+    "paper": "2106.08254v2.pdf",
+    "page": 3,
+    "type": "EASY_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 134,
+    "paper": "2106.08254v2.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 135,
+    "paper": "2106.08254v2.pdf",
+    "page": 7,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 136,
+    "paper": "2106.08254v2.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 137,
+    "paper": "2106.08254v2.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 138,
+    "paper": "2107.01343v1.pdf",
+    "page": 16,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 139,
+    "paper": "2107.01343v1.pdf",
+    "page": 17,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 140,
+    "paper": "2107.01343v1.pdf",
+    "page": 15,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 141,
+    "paper": "2107.01343v1.pdf",
+    "page": 19,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 142,
+    "paper": "2107.01343v1.pdf",
+    "page": 24,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 143,
+    "paper": "2107.01343v1.pdf",
+    "page": 9,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 144,
+    "paper": "2305.15349v4.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 145,
+    "paper": "2305.15349v4.pdf",
+    "page": 6,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 146,
+    "paper": "2305.15349v4.pdf",
+    "page": 7,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 147,
+    "paper": "2305.15349v4.pdf",
+    "page": 7,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 148,
+    "paper": "2305.15349v4.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 149,
+    "paper": "2305.15349v4.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 150,
+    "paper": "2306.04338v1.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 151,
+    "paper": "2306.04338v1.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 152,
+    "paper": "2306.04338v1.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 153,
+    "paper": "2306.04338v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 154,
+    "paper": "2306.04338v1.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 155,
+    "paper": "2306.04338v1.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 156,
+    "paper": "2306.11113v2.pdf",
+    "page": 14,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.3333
+  },
+  {
+    "idx": 157,
+    "paper": "2306.11113v2.pdf",
+    "page": 15,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 0.5
+  },
+  {
+    "idx": 158,
+    "paper": "2306.11113v2.pdf",
+    "page": 16,
+    "type": "HARD_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 159,
+    "paper": "2306.11113v2.pdf",
+    "page": 3,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 160,
+    "paper": "2306.11113v2.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 161,
+    "paper": "2306.11113v2.pdf",
+    "page": 27,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 162,
+    "paper": "2307.07605v1.pdf",
+    "page": 4,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 163,
+    "paper": "2307.07605v1.pdf",
+    "page": 1,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 164,
+    "paper": "2307.07605v1.pdf",
+    "page": 4,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 165,
+    "paper": "2307.07605v1.pdf",
+    "page": 5,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 166,
+    "paper": "2307.07605v1.pdf",
+    "page": 6,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 167,
+    "paper": "2307.07605v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 168,
+    "paper": "2402.14810v1.pdf",
+    "page": 5,
+    "type": "EASY_FORMULA",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 169,
+    "paper": "2402.14810v1.pdf",
+    "page": 17,
+    "type": "HARD_FORMULA",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 170,
+    "paper": "2402.14810v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 171,
+    "paper": "2402.14810v1.pdf",
+    "page": 20,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 172,
+    "paper": "2402.14810v1.pdf",
+    "page": 30,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 173,
+    "paper": "2402.14810v1.pdf",
+    "page": 25,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 174,
+    "paper": "2404.02106v1.pdf",
+    "page": 8,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 175,
+    "paper": "2404.02106v1.pdf",
+    "page": 6,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 176,
+    "paper": "2404.02106v1.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 177,
+    "paper": "2404.02106v1.pdf",
+    "page": 7,
+    "type": "PROSE",
+    "hit": true,
+    "rr": 1.0
+  },
+  {
+    "idx": 178,
+    "paper": "2404.02106v1.pdf",
+    "page": 9,
+    "type": "TABLE",
+    "hit": false,
+    "rr": 0.0
+  },
+  {
+    "idx": 179,
+    "paper": "2404.02106v1.pdf",
+    "page": 10,
+    "type": "PROSE",
+    "hit": false,
+    "rr": 0.0
+  }
+]

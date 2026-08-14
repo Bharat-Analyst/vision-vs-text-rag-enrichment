@@ -1,0 +1,2326 @@
+[
+  {
+    "source": "1312.5602v1.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "Q^*(s, a) = E_{s'\\sim\\mathcal{E}} \\left[ r + \\gamma \\max_{a'} Q^*(s', a') \\middle| s, a \\right]",
+    "explanation": "This is the Bellman optimality equation for the optimal action-value function Q*(s, a). It states that the optimal value of taking action 'a' in state 's' is the expected immediate reward 'r' plus the discounted maximum future optimal value achievable from the next state 's'' (after taking action 'a' in state 's'), where the expectation is taken over possible next states 's'' sampled from the environment's dynamics (denoted by E)."
+  },
+  {
+    "source": "1312.5602v1.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "L_i (\\theta_i) = E_{s,a\\sim\\rho(\\cdot)} \\left[ (y_i - Q (s, a; \\theta_i))^2 \\right]",
+    "explanation": "This is the loss function for iteration 'i' of a Q-network. It computes the expected squared difference between the target value 'y_i' and the current Q-value predicted by the network Q(s, a; \u03b8_i), where the expectation is taken over states 's' and actions 'a' sampled from a behavior distribution \u03c1."
+  },
+  {
+    "source": "1312.5602v1.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\nabla_{\\theta_i} L_i (\\theta_i) = E_{s,a\\sim\\rho(\\cdot);s'\\sim\\mathcal{E}} \\left[ \\left( r + \\gamma \\max_{a'} Q(s', a'; \\theta_{i-1}) - Q(s, a; \\theta_i) \\right) \\nabla_{\\theta_i} Q(s, a; \\theta_i) \\right]",
+    "explanation": "This is the gradient of the loss function L_i(\u03b8_i) with respect to the network weights \u03b8_i. It represents the direction and magnitude to adjust the weights to minimize the loss. It's an expected value of the product of the temporal difference error (the difference between the target value and the current Q-value) and the gradient of the Q-value with respect to the weights, where the expectation is taken over states 's' and actions 'a' from the behavior distribution \u03c1, and next states 's'' from the environment's dynamics E."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\log p_{\\theta}(\\mathbf{x}^{(i)}) = D_{KL}(q_{\\phi}(\\mathbf{z}|\\mathbf{x}^{(i)})||p_{\\theta}(\\mathbf{z}|\\mathbf{x}^{(i)})) + \\mathcal{L}(\\theta, \\phi; \\mathbf{x}^{(i)})",
+    "explanation": "This equation decomposes the logarithm of the marginal likelihood of a single datapoint into two terms: the Kullback-Leibler (KL) divergence between the approximate posterior and the true posterior, and the variational lower bound (also known as Evidence Lower Bound or ELBO)."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\log p_{\\theta}(\\mathbf{x}^{(i)}) \\geq \\mathcal{L}(\\theta, \\phi; \\mathbf{x}^{(i)}) = \\mathbb{E}_{q_{\\phi}(\\mathbf{z}|\\mathbf{x})}[-\\log q_{\\phi}(\\mathbf{z}|\\mathbf{x}) + \\log p_{\\theta}(\\mathbf{x}, \\mathbf{z})]",
+    "explanation": "This equation states that the logarithm of the marginal likelihood is greater than or equal to the variational lower bound. It also provides an alternative expression for the lower bound as the expectation, under the approximate posterior, of the negative logarithm of the approximate posterior plus the logarithm of the joint probability of the data and latent variables."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathcal{L}(\\theta, \\phi; \\mathbf{x}^{(i)}) = -D_{KL}(q_{\\phi}(\\mathbf{z}|\\mathbf{x}^{(i)})||p_{\\theta}(\\mathbf{z})) + \\mathbb{E}_{q_{\\phi}(\\mathbf{z}|\\mathbf{x}^{(i)})}[\\log p_{\\theta}(\\mathbf{x}^{(i)}|\\mathbf{z})]",
+    "explanation": "This equation provides another equivalent form of the variational lower bound. It expresses the lower bound as the negative KL divergence between the approximate posterior and the prior over latent variables, plus the expectation, under the approximate posterior, of the logarithm of the likelihood of the data given the latent variables."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\tilde{\\mathbf{z}} = g_{\\phi}(\\boldsymbol{\\epsilon}, \\mathbf{x}) \\quad \\text{with} \\quad \\boldsymbol{\\epsilon} \\sim p(\\boldsymbol{\\epsilon})",
+    "explanation": "This equation describes the reparameterization trick, where a random variable z (tilde) sampled from the approximate posterior is expressed as a deterministic function of an auxiliary noise variable epsilon (sampled from a simple distribution) and the data x, parameterized by phi."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}_{q_{\\phi}(\\mathbf{z}|\\mathbf{x}^{(i)})}[f(\\mathbf{z})] = \\mathbb{E}_{p(\\boldsymbol{\\epsilon})}[f(g_{\\phi}(\\boldsymbol{\\epsilon}, \\mathbf{x}^{(i)}))] \\approx \\frac{1}{L}\\sum_{l=1}^{L}f(g_{\\phi}(\\boldsymbol{\\epsilon}^{(l)}, \\mathbf{x}^{(i)})) \\quad \\text{where} \\quad \\boldsymbol{\\epsilon}^{(l)} \\sim p(\\boldsymbol{\\epsilon})",
+    "explanation": "This equation shows how to estimate the expectation of a function f(z) under the approximate posterior q(z|x) using Monte Carlo sampling with the reparameterization trick. It approximates the expectation by averaging the function evaluated at L samples of z, where each z is generated by the reparameterization function g from a sample of the noise variable epsilon."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\tilde{\\mathcal{L}}^{A}(\\theta, \\phi; \\mathbf{x}^{(i)}) = \\frac{1}{L}\\sum_{l=1}^{L}\\log p_{\\theta}(\\mathbf{x}^{(i)}, \\mathbf{z}^{(i,l)}) - \\log q_{\\phi}(\\mathbf{z}^{(i,l)}|\\mathbf{x}^{(i)}) \\quad \\text{where} \\quad \\mathbf{z}^{(i,l)} = g_{\\phi}(\\boldsymbol{\\epsilon}^{(i,l)}, \\mathbf{x}^{(i)}) \\quad \\text{and} \\quad \\boldsymbol{\\epsilon}^{(l)} \\sim p(\\boldsymbol{\\epsilon})",
+    "explanation": "This equation defines the Stochastic Gradient Variational Bayes (SGVB) estimator for the variational lower bound. It approximates the lower bound by averaging over L samples of the latent variable z, where each z is obtained through the reparameterization trick. The term inside the sum is the logarithm of the joint probability of data and latent variable minus the logarithm of the approximate posterior."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\tilde{\\mathcal{L}}^{B}(\\theta, \\phi;\\mathbf{x}^{(i)}) = -D_{KL}(q_{\\phi}(\\mathbf{z}|\\mathbf{x}^{(i)})||p_{\\theta}(\\mathbf{z})) + \\frac{1}{L}\\sum_{l=1}^{L}(\\log p_{\\theta}(\\mathbf{x}^{(i)}|\\mathbf{z}^{(i,l)}))",
+    "explanation": "This equation defines the SGVB (Stochastic Gradient Variational Bayes) estimator for the lower bound of the marginal likelihood for a single data point. It consists of two main parts: the negative Kullback-Leibler (KL) divergence between the approximate posterior and the prior, and an average of the log-likelihood of the data given samples from the approximate posterior."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z}^{(i,l)} = g_{\\phi}(\\mathbf{\\epsilon}^{(i,l)}, \\mathbf{x}^{(i)})",
+    "explanation": "This equation describes how a sample 'z' for a specific data point 'x' and iteration 'l' is generated using the reparameterization trick. It's a deterministic function 'g' of a random noise vector 'epsilon' and the data point 'x', parameterized by 'phi'."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathbf{\\epsilon}^{(i,l)} \\sim p(\\mathbf{\\epsilon})",
+    "explanation": "This indicates that the noise vector 'epsilon' for a specific data point 'x' and iteration 'l' is sampled from a prior distribution 'p(epsilon)'."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathcal{L}(\\theta, \\phi; \\mathbf{X}) \\approx \\tilde{\\mathcal{L}}^{M}(\\theta, \\phi; \\mathbf{X}^{M}) = \\frac{N}{M}\\sum_{i=1}^{M}\\tilde{\\mathcal{L}}(\\theta, \\phi; \\mathbf{x}^{(i)})",
+    "explanation": "This equation provides an estimator for the marginal likelihood lower bound of the full dataset 'X' based on minibatches. It approximates the total lower bound by scaling the sum of the SGVB estimators for individual data points within a minibatch, where 'N' is the total number of data points and 'M' is the minibatch size."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\int q_{\\phi}(\\mathbf{z}|\\mathbf{x})f(\\mathbf{z}) d\\mathbf{z} = \\int p(\\mathbf{\\epsilon})f(\\mathbf{z}) d\\mathbf{\\epsilon} = \\int p(\\mathbf{\\epsilon})f(g_{\\phi}(\\mathbf{\\epsilon}, \\mathbf{x})) d\\mathbf{\\epsilon}",
+    "explanation": "This equation demonstrates the reparameterization trick for rewriting an expectation. It shows that an integral of a function 'f(z)' with respect to the approximate posterior 'q(z|x)' can be transformed into an integral with respect to the noise distribution 'p(epsilon)', by substituting 'z' with its deterministic mapping 'g(epsilon, x)'."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\int q_{\\phi}(\\mathbf{z} | \\mathbf{x}) f(\\mathbf{z}) d \\mathbf{z} \\approx \\frac{1}{L} \\sum_{l=1}^{L} f(g_{\\phi}(\\mathbf{x}, \\boldsymbol{\\epsilon}^{(l)}))",
+    "explanation": "This equation approximates an integral over a distribution q_phi(z|x) multiplied by a function f(z) using a Monte Carlo estimate. It computes the average of f evaluated at L samples generated by a reparameterization function g_phi(x, epsilon^(l)), where epsilon^(l) are samples from an auxiliary noise distribution."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}_{N(\\mathbf{z}; \\boldsymbol{\\mu}, \\boldsymbol{\\sigma}^{2})}[f(\\mathbf{z})] = \\mathbb{E}_{N(\\boldsymbol{\\epsilon}; 0, \\mathbf{I})}[f(\\boldsymbol{\\mu} + \\boldsymbol{\\sigma} \\boldsymbol{\\epsilon})] \\approx \\frac{1}{L} \\sum_{l=1}^{L} f(\\boldsymbol{\\mu} + \\boldsymbol{\\sigma} \\boldsymbol{\\epsilon}^{(l)})",
+    "explanation": "This equation shows the reparameterization trick for a Gaussian distribution. It states that the expectation of a function f(z) with respect to a Gaussian distribution N(z; mu, sigma^2) can be rewritten as the expectation of f(mu + sigma*epsilon) with respect to a standard normal distribution N(epsilon; 0, I). The right side then approximates this expectation using L samples of epsilon."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\log q_{\\phi}(\\mathbf{z} | \\mathbf{x}^{(i)}) = \\log N(\\mathbf{z}; \\boldsymbol{\\mu}^{(i)}, \\boldsymbol{\\sigma}^{2(i)} \\mathbf{I})",
+    "explanation": "This equation defines the logarithm of the approximate posterior distribution q_phi(z|x^(i)) as the logarithm of a multivariate Gaussian distribution N(z; mu^(i), sigma^2(i)I). This implies that the approximate posterior is a Gaussian with a diagonal covariance matrix, where mu^(i) is the mean vector and sigma^2(i)I is the covariance matrix for the i-th data point."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z}^{(i, l)} = g_{\\phi}(\\mathbf{x}^{(i)}, \\boldsymbol{\\epsilon}^{(l)}) = \\boldsymbol{\\mu}^{(i)} + \\boldsymbol{\\sigma}^{(i)} \\odot \\boldsymbol{\\epsilon}^{(l)}",
+    "explanation": "This equation describes the reparameterization of a sample z^(i,l) from the approximate posterior q_phi(z|x^(i)). It computes z^(i,l) by adding the mean vector mu^(i) to the element-wise product (denoted by circled dot) of the standard deviation vector sigma^(i) and a sample epsilon^(l) from a standard normal distribution N(0, I)."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\mathcal{L}(\\boldsymbol{\\theta}, \\boldsymbol{\\phi}; \\mathbf{x}^{(i)}) = \\frac{1}{2} \\sum_{j=1}^{J} (1 + \\log((\\sigma_{j}^{(i)})^2) - (\\mu_{j}^{(i)})^2 - (\\sigma_{j}^{(i)})^2) + \\frac{1}{L} \\sum_{l=1}^{L} \\log p_{\\boldsymbol{\\theta}}(\\mathbf{x}^{(i)} | \\mathbf{z}^{(i, l)})",
+    "explanation": "This equation represents the variational lower bound (ELBO) for a single data point x^(i) in a Variational Autoencoder. It consists of two main terms: the first sum (over j) is related to the KL divergence between the approximate posterior and the prior (assuming a standard normal prior and diagonal covariance for the posterior), and the second sum (over l) is a Monte Carlo estimate of the expected log-likelihood of the data given the latent samples."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z}^{(i, l)} = \\boldsymbol{\\mu}^{(i)} + \\boldsymbol{\\sigma}^{(i)} \\odot \\boldsymbol{\\epsilon}^{(l)}",
+    "explanation": "This equation defines how a latent variable sample z^(i,l) is generated for the i-th data point and l-th sample. It is computed by adding the mean vector mu^(i) to the element-wise product of the standard deviation vector sigma^(i) and a sample epsilon^(l) drawn from a standard normal distribution N(0, I)."
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\boldsymbol{\\epsilon}^{(l)} \\sim N(0, \\mathbf{I})",
+    "explanation": "This equation states that epsilon^(l) is a sample drawn from a standard multivariate normal distribution with mean vector 0 and identity covariance matrix I. This represents the auxiliary noise used in the reparameterization trick."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\min_{G} \\max_{D} V(D, G) = \\mathbb{E}_{x \\sim p_{data}(x)} [\\log D(x)] + \\mathbb{E}_{z \\sim p_{z}(z)} [\\log(1 - D(G(z)))]",
+    "explanation": "This is the objective function for the Generative Adversarial Network (GAN). It represents a two-player minimax game where the discriminator D tries to maximize the value function (correctly classify real and fake samples), and the generator G tries to minimize it (produce samples that fool the discriminator). The first term is the expected log-probability of the discriminator classifying real data as real, and the second term is the expected log-probability of the discriminator classifying generated data as fake."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "D^*(x) = \\frac{p_{data}(x)}{p_{data}(x) + p_g(x)}",
+    "explanation": "This formula represents the optimal discriminator D*(x) when the generator G is fixed. It computes the probability that a given sample x comes from the real data distribution (p_data) rather than the generator's distribution (p_g)."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "D(x) = \\frac{1}{2}",
+    "explanation": "This indicates the state where the discriminator is unable to differentiate between real and generated samples. When the generator's distribution p_g is equal to the real data distribution p_data, the optimal discriminator will output 0.5 for any input x, meaning it's equally likely to be real or fake."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\nabla_{\\theta_d} \\frac{1}{m} \\sum_{i=1}^{m} [\\log D (x^{(i)}) + \\log (1 - D (G(z^{(i)})))]",
+    "explanation": "This formula represents the stochastic gradient used to update the discriminator's parameters (\u03b8_d). It's an average over a minibatch of 'm' samples. The first term, log D(x^(i)), measures how well the discriminator classifies real data (x^(i)). The second term, log(1 - D(G(z^(i)))), measures how well the discriminator identifies generated data (G(z^(i))) as fake. The discriminator is updated by ascending this gradient to maximize its ability to distinguish real from fake data."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\nabla_{\\theta_g} \\frac{1}{m} \\sum_{i=1}^{m} \\log (1 - D (G (z^{(i)})))",
+    "explanation": "This formula represents the stochastic gradient used to update the generator's parameters (\u03b8_g). It's an average over a minibatch of 'm' generated samples. The term log(1 - D(G(z^(i)))) measures how well the generator fools the discriminator, i.e., how likely the discriminator is to classify the generated data (G(z^(i))) as real. The generator is updated by descending this gradient to minimize this term, effectively making its generated data more convincing to the discriminator."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "D_G^*(x) = \\frac{p_{data}(x)}{p_{data}(x) + p_g(x)}",
+    "explanation": "This formula defines the optimal discriminator D*(x) for a fixed generator G. It computes the probability that a given sample 'x' comes from the real data distribution (p_data(x)) rather than the generator's distribution (p_g(x)). This is the ideal discriminator that perfectly distinguishes between real and generated data."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "V(G, D) = \\int_x p_{data}(x) \\log(D(x))dx + \\int_z p_z(z) \\log(1 - D(g(z)))dz \\\\ = \\int_x p_{data}(x) \\log(D(x)) + p_g(x) \\log(1 - D(x))dx",
+    "explanation": "This formula defines the value function V(G, D) that the discriminator aims to maximize and the generator aims to minimize in a Generative Adversarial Network (GAN). It represents the expected log-likelihood of the discriminator being correct. The first term measures how well the discriminator classifies real data (x) as real. The second term measures how well the discriminator classifies generated data (g(z)) as fake. The second line simplifies the integral over 'z' to an integral over 'x' using the generator's distribution p_g(x)."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "C(G) = \\max_D V(G, D) \\\\ = \\mathbb{E}_{x \\sim p_{data}} [\\log D_G^*(x)] + \\mathbb{E}_{z \\sim p_z} [\\log(1 - D_G^*(G(z)))] \\\\ = \\mathbb{E}_{x \\sim p_{data}} [\\log D_G^*(x)] + \\mathbb{E}_{x \\sim p_g} [\\log(1 - D_G^*(x))] \\\\ = \\mathbb{E}_{x \\sim p_{data}} \\left[\\log \\frac{p_{data}(x)}{p_{data}(x) + p_g(x)}\\right] + \\mathbb{E}_{x \\sim p_g} \\left[\\log \\frac{p_g(x)}{p_{data}(x) + p_g(x)}\\right]",
+    "explanation": "This formula defines the cost function C(G) for the generator, which is the maximum value of V(G, D) that the discriminator can achieve for a given generator G. It represents the minimax objective of the GAN. The subsequent lines show the expansion of this cost function by substituting the optimal discriminator D_G^*(x) and simplifying the terms. Ultimately, it expresses the cost in terms of the Kullback-Leibler divergence between the real data distribution and the generator's distribution, indicating how well the generator's output matches the real data."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}_{x \\sim p_{data}} [-\\log 2] + \\mathbb{E}_{x \\sim p_g} [-\\log 2] = -\\log 4",
+    "explanation": "This equation states that the sum of the expected values of -log 2 under the data distribution and the generator distribution is equal to -log 4. This holds when the discriminator perfectly distinguishes between the two distributions, assigning 1/2 to both, and is used in the proof to simplify the expression for C(G)."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "C(G) = -\\log(4) + KL\\left(p_{data}\\left\\|\\frac{p_{data} + p_g}{2}\\right.\\right) + KL\\left(p_g\\left\\|\\frac{p_{data} + p_g}{2}\\right.\\right)",
+    "explanation": "This equation defines the cost function C(G) for the generator. It is expressed as -log(4) plus the sum of two Kullback-Leibler (KL) divergences. The first KL divergence measures the difference between the data distribution (p_data) and the average of the data and generator distributions ((p_data + p_g)/2). The second KL divergence measures the difference between the generator distribution (p_g) and the average of the data and generator distributions. This form highlights the relationship between the GAN objective and information theory."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "C(G) = -\\log(4) + 2 \\cdot JSD (p_{data} \\| p_g)",
+    "explanation": "This equation simplifies the cost function C(G) by expressing it in terms of the Jensen-Shannon Divergence (JSD). It states that C(G) is equal to -log(4) plus twice the JSD between the data distribution (p_data) and the generator distribution (p_g). The JSD is a symmetric and smoothed version of KL divergence, making it a common metric for comparing probability distributions."
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}_{x \\sim p_{data}} [\\log D_G^*(x)] + \\mathbb{E}_{x \\sim p_g} [\\log (1 - D_G^*(x))]",
+    "explanation": "This expression represents the value function that the discriminator D aims to maximize for a given generator G. It is the sum of two expected values: the expected logarithm of the discriminator's output for real data (x from p_data) and the expected logarithm of (1 minus the discriminator's output) for generated data (x from p_g). D_G^*(x) denotes the optimal discriminator for a given G. Maximizing this quantity means the discriminator is good at distinguishing real from fake data."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "g_t \\leftarrow \\nabla_{\\theta} f_t(\\theta_{t-1})",
+    "explanation": "Computes the gradient of the stochastic objective function $f_t$ with respect to parameters $\\theta$ at the previous timestep $t-1$."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "m_t \\leftarrow \\beta_1 \\cdot m_{t-1} + (1 - \\beta_1) \\cdot g_t",
+    "explanation": "Updates the biased first moment estimate (exponential moving average of the gradient)."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "v_t \\leftarrow \\beta_2 \\cdot v_{t-1} + (1 - \\beta_2) \\cdot g_t^2",
+    "explanation": "Updates the biased second raw moment estimate (exponential moving average of the squared gradient)."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\hat{m}_t \\leftarrow m_t / (1 - \\beta_1^t)",
+    "explanation": "Computes the bias-corrected first moment estimate."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\hat{v}_t \\leftarrow v_t / (1 - \\beta_2^t)",
+    "explanation": "Computes the bias-corrected second raw moment estimate."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha \\cdot \\hat{m}_t / (\\sqrt{\\hat{v}_t} + \\epsilon)",
+    "explanation": "Updates the parameters using the learning rate $\\alpha$, bias-corrected first moment estimate, and bias-corrected second raw moment estimate (with a small epsilon for numerical stability)."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\alpha_t = \\alpha \\cdot \\sqrt{1 - \\beta_2^t} / (1 - \\beta_1^t)",
+    "explanation": "Computes an adjusted learning rate $\\alpha_t$ based on the initial learning rate $\\alpha$ and the exponential decay rates $\\beta_1$ and $\\beta_2$ raised to the power of $t$."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\theta_t \\leftarrow \\theta_{t-1} - \\alpha_t \\cdot m_t / (\\sqrt{v_t} + \\epsilon)",
+    "explanation": "Updates the parameters using the adjusted learning rate $\\alpha_t$, biased first moment estimate, and biased second raw moment estimate (with a small epsilon for numerical stability)."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\Delta_t = \\alpha \\cdot \\hat{m}_t / \\sqrt{\\hat{v}_t}",
+    "explanation": "Computes the effective step taken in parameter space at timestep $t$, assuming $\\epsilon = 0$."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "|\\Delta_t| \\le \\alpha (1 - \\beta_1) / \\sqrt{1 - \\beta_2}",
+    "explanation": "Provides an upper bound for the effective step size when $(1 - \\beta_1) > \\sqrt{1 - \\beta_2}$."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "|\\Delta_t| \\le \\alpha",
+    "explanation": "Provides an upper bound for the effective step size in the case where $(1 - \\beta_1) \\le \\sqrt{1 - \\beta_2}$."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "v_t = (1 - \\beta_2) \\sum_{i=1}^{t} \\beta_2^{t-i} \\cdot g_i^2",
+    "explanation": "This equation defines the exponential moving average of the squared gradients, denoted as `vt`, at timestep `t`. It is a weighted sum of the squared gradients `gi^2` from `i=1` to `t`, where the weights are determined by the decay rate `beta_2`."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\text{E}[v_t] = \\text{E}\\left[ (1 - \\beta_2) \\sum_{i=1}^{t} \\beta_2^{t-i} \\cdot g_i^2 \\right]",
+    "explanation": "This equation represents the expected value of the exponential moving average of the squared gradients, `vt`, at timestep `t`. It is the expectation of the weighted sum of squared gradients."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "= \\text{E}[g_t^2] \\cdot (1 - \\beta_2) \\sum_{i=1}^{t} \\beta_2^{t-i} + \\zeta",
+    "explanation": "This equation simplifies the expected value of `vt` under the assumption that the expected value of the squared gradient `E[gt^2]` is constant over time. It shows that `E[vt]` is approximately `E[gt^2]` multiplied by a factor related to `beta_2` and `t`, plus a term `zeta`."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "= \\text{E}[g_t^2] (1 - \\beta_2^t) + \\zeta",
+    "explanation": "This equation further simplifies the previous expression for the expected value of `vt`. It shows that `E[vt]` is approximately `E[gt^2]` multiplied by `(1 - beta_2^t)`, plus a term `zeta`. The `(1 - beta_2^t)` term is the bias correction factor that arises from initializing the moving average with zeros."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "v_{t} = \\beta_{2}^{p} v_{t-1} + (1 - \\beta_{2}^{p})|g_{t}|^{p}",
+    "explanation": "This equation defines the update rule for the variable 'v_t' at time 't'. It is a weighted average of the previous 'v' value (v_{t-1}) and the p-th power of the absolute value of the current gradient (g_t). The weights are determined by the hyperparameter 'beta_2' raised to the power 'p'."
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "= (1 - \\beta_{2}^{p}) \\sum_{i=1}^{t} \\beta_{2}^{p(t-i)} \\cdot |g_{i}|^{p}",
+    "explanation": "This equation provides an alternative, expanded form for 'v_t'. It shows that 'v_t' can be expressed as a weighted sum of the p-th power of the absolute values of all past gradients (g_i) up to time 't'. The weights are determined by 'beta_2' raised to the power 'p' and a factor related to the time difference (t-i)."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\hat{x} = \\text{Norm}(x, \\mathcal{X})",
+    "explanation": "This equation defines the normalized value of an input 'x' with respect to the entire training dataset 'X'. It represents a general normalization function."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\text{Norm}(x, \\mathcal{X})}{\\partial x}",
+    "explanation": "This is the partial derivative of the normalization function with respect to the input 'x'. It represents how the normalized value changes as the input 'x' changes."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\text{Norm}(x, \\mathcal{X})}{\\partial \\mathcal{X}}",
+    "explanation": "This is the partial derivative of the normalization function with respect to the training dataset 'X'. It represents how the normalized value changes as the statistics of the training dataset change."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "y^{(k)} = \\gamma^{(k)}\\hat{x}^{(k)} + \\beta^{(k)}.",
+    "explanation": "This equation describes the scaled and shifted normalized value for the k-th activation. 'y^(k)' is the output, 'gamma^(k)' is a scaling parameter, 'x_hat^(k)' is the normalized activation, and 'beta^(k)' is a shifting parameter."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\hat{x}^{(k)} = \\frac{x^{(k)} - E[x^{(k)}]}{\\sqrt{\\text{Var}[x^{(k)}]}}",
+    "explanation": "This equation defines the normalized value of the k-th activation. It subtracts the expected value (mean) of the k-th activation from the activation itself and divides by its standard deviation (square root of variance)."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mu_{\\mathcal{B}} \\leftarrow \\frac{1}{m} \\sum_{i=1}^{m} x_i",
+    "explanation": "This equation calculates the mini-batch mean. It sums all 'm' values of 'x_i' in the mini-batch and divides by 'm'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\sigma_{\\mathcal{B}}^2 \\leftarrow \\frac{1}{m} \\sum_{i=1}^{m} (x_i - \\mu_{\\mathcal{B}})^2",
+    "explanation": "This equation calculates the mini-batch variance. It sums the squared differences between each 'x_i' in the mini-batch and the mini-batch mean 'mu_B', then divides by 'm'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\hat{x}_i \\leftarrow \\frac{x_i - \\mu_{\\mathcal{B}}}{\\sqrt{\\sigma_{\\mathcal{B}}^2 + \\epsilon}}",
+    "explanation": "This equation normalizes each individual activation 'x_i' within the mini-batch. It subtracts the mini-batch mean 'mu_B' and divides by the square root of the mini-batch variance 'sigma_B^2' plus a small constant 'epsilon' for numerical stability."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "y_i \\leftarrow \\gamma \\hat{x}_i + \\beta \\equiv \\text{BN}_{\\gamma,\\beta}(x_i)",
+    "explanation": "This equation scales and shifts the normalized activation 'x_hat_i'. 'gamma' is a scaling parameter, 'beta' is a shifting parameter, and the result 'y_i' is the output of the Batch Normalizing Transform for 'x_i'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\sum_{i=1}^{m} \\hat{x}_{i} = 0",
+    "explanation": "This equation states that the sum of the normalized activations within a mini-batch is zero, implying a zero mean for the normalized activations."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{1}{m} \\sum_{i=1}^{m} \\hat{x}_{i}^{2} = 1",
+    "explanation": "This equation states that the average of the squared normalized activations within a mini-batch is one, implying a unit variance for the normalized activations."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "y^{(k)} = \\gamma^{(k)}\\hat{x}^{(k)} + \\beta^{(k)}",
+    "explanation": "This equation defines the output of the Batch Normalization layer for the k-th activation, where \\hat{x}^{(k)} is the normalized activation, \\gamma^{(k)} is a learnable scaling parameter, and \\beta^{(k)} is a learnable shifting parameter."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\hat{x} = \\frac{x - E[x]}{\\sqrt{\\text{Var}[x] + \\epsilon}}",
+    "explanation": "This equation defines the normalized activation \\hat{x} based on the input x, its population mean E[x], its population variance Var[x], and a small constant \\epsilon for numerical stability."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\text{Var}[x] = \\frac{m}{m-1} E_{\\mathcal{B}}[\\sigma_{\\mathcal{B}}^{2}]",
+    "explanation": "This equation provides an unbiased estimate of the population variance Var[x] using the sample variances \\sigma_{\\mathcal{B}}^{2} from mini-batches \\mathcal{B} of size m."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\ell}{\\partial y_{i}}",
+    "explanation": "This represents the partial derivative of the loss function \\ell with respect to the output y_i of the Batch Normalization layer."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\ell}{\\partial \\mu_{\\mathcal{B}}} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial y_{i}} \\cdot \\gamma \\frac{-1}{\\sqrt{\\sigma_{\\mathcal{B}}^{2} + \\epsilon}}",
+    "explanation": "This equation computes the partial derivative of the loss \\ell with respect to the mini-batch mean \\mu_{\\mathcal{B}}, used in backpropagation."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\ell}{\\partial \\sigma_{\\mathcal{B}}^{2}} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial y_{i}} \\cdot \\gamma (x_{i} - \\mu_{\\mathcal{B}}) \\cdot \\frac{-1}{2} (\\sigma_{\\mathcal{B}}^{2} + \\epsilon)^{-3/2}",
+    "explanation": "This equation computes the partial derivative of the loss \\ell with respect to the mini-batch variance \\sigma_{\\mathcal{B}}^{2}, used in backpropagation."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\ell}{\\partial x_{i}} = \\frac{\\partial \\ell}{\\partial y_{i}} \\cdot \\gamma \\frac{1}{\\sqrt{\\sigma_{\\mathcal{B}}^{2} + \\epsilon}} + \\frac{\\partial \\ell}{\\partial \\sigma_{\\mathcal{B}}^{2}} \\cdot \\frac{2(x_{i} - \\mu_{\\mathcal{B}})}{m} + \\frac{\\partial \\ell}{\\partial \\mu_{\\mathcal{B}}} \\cdot \\frac{1}{m}",
+    "explanation": "This equation computes the partial derivative of the loss \\ell with respect to the input x_i of the Batch Normalization layer, using the chain rule."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\ell}{\\partial \\gamma} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial y_{i}} \\cdot \\hat{x}_{i}",
+    "explanation": "This equation computes the partial derivative of the loss \\ell with respect to the scaling parameter \\gamma, used for updating \\gamma during training."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\ell}{\\partial \\beta} = \\sum_{i=1}^{m} \\frac{\\partial \\ell}{\\partial y_{i}}",
+    "explanation": "This equation computes the partial derivative of the loss \\ell with respect to the shifting parameter \\beta, used for updating \\beta during training."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "E[x] \\leftarrow E_{\\mathcal{B}}[\\mu_{\\mathcal{B}}]",
+    "explanation": "This equation describes updating the running average of the population mean E[x] with the mini-batch mean \\mu_{\\mathcal{B}}."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\text{Var}[x] \\leftarrow \\frac{m}{m-1} E_{\\mathcal{B}}[\\sigma_{\\mathcal{B}}^{2}]",
+    "explanation": "This equation describes updating the running average of the population variance Var[x] with the unbiased mini-batch variance estimate."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "y = \\frac{\\gamma}{\\sqrt{\\text{Var}[x]+\\epsilon}} x + \\left(\\beta - \\frac{\\gamma E[x]}{\\sqrt{\\text{Var}[x]+\\epsilon}}\\right)",
+    "explanation": "This equation defines the output y of the Batch Normalization layer during inference, using the learned population mean E[x] and variance Var[x], along with the scaling parameter \\gamma and shifting parameter \\beta."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "z = g(Wu + b)",
+    "explanation": "This equation defines the output 'z' of a layer as an affine transformation (matrix multiplication 'W' by input 'u' plus bias 'b') followed by an element-wise nonlinearity 'g'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{BN}(Wu) = \\text{BN}((aW)u)",
+    "explanation": "This equation states that Batch Normalization (BN) applied to the product of weights 'W' and input 'u' is equivalent to Batch Normalization applied to the product of a scaled weight matrix '(aW)' and input 'u', implying scale invariance for the weights."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\text{BN}((aW)u)}{\\partial u} = \\frac{\\partial \\text{BN}(Wu)}{\\partial u}",
+    "explanation": "This equation shows that the derivative of Batch Normalization with respect to the input 'u' is the same whether the weights are 'W' or a scaled version '(aW)', indicating that the gradient with respect to the input is scale-invariant."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\text{BN}((aW)u)}{\\partial (aW)} = \\frac{1}{a} \\cdot \\frac{\\partial \\text{BN}(Wu)}{\\partial W}",
+    "explanation": "This equation demonstrates how the derivative of Batch Normalization with respect to the scaled weights '(aW)' relates to the derivative with respect to the original weights 'W'. It shows that the gradient with respect to the weights is scaled by '1/a'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "z = g(\\text{BN}(Wu))",
+    "explanation": "This equation defines the output 'z' of a layer where the affine transformation (matrix multiplication 'W' by input 'u') is first normalized using Batch Normalization (BN) before being passed through an element-wise nonlinearity 'g'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\hat{z} = F(\\hat{x})",
+    "explanation": "This equation describes the transformation 'F' from a normalized input 'x\u0302' to a normalized output 'z\u0302' between two consecutive layers."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "F(\\hat{x}) \\approx J\\hat{x}",
+    "explanation": "This equation approximates the transformation 'F' as a linear transformation 'J' multiplied by the normalized input 'x\u0302', where 'J' is the Jacobian matrix."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "I = \\text{Cov}[\\hat{z}] = J\\text{Cov}[\\hat{x}]J^T",
+    "explanation": "This equation states that if both 'x\u0302' and 'z\u0302' have unit covariances (represented by the identity matrix 'I'), then the covariance of 'z\u0302' can be expressed as the Jacobian 'J' multiplied by the covariance of 'x\u0302' and the transpose of 'J'."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "JJ^T = I",
+    "explanation": "This equation indicates that the product of the Jacobian matrix 'J' and its transpose 'J^T' is the identity matrix 'I', which implies that 'J' is an orthogonal matrix and its singular values are all equal to 1."
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "m' = |\\mathcal{B}| = m \\cdot p \\cdot q",
+    "explanation": "This equation defines the effective mini-batch size 'm'' as the total number of activations in a feature map, which is the product of the mini-batch size 'm', the feature map height 'p', and the feature map width 'q'."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "B: H \\to L_2(U, H)",
+    "explanation": "This defines a linear operator B that maps elements from a Hilbert space H to the space of Hilbert-Schmidt operators from U to H. This operator B represents the diffusion coefficients in the stochastic partial differential equation."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "dX_t \\in \\text{div} (|\\nabla X_t|^{p-2}\\nabla X_t) \\, dt + B(X_t)dW_t",
+    "explanation": "This is a stochastic partial differential equation (SPDE) representing a singular p-Laplace equation. It describes the evolution of a process X_t over time, driven by a deterministic term involving the p-Laplacian of X_t and a stochastic term involving a Wiener process W_t and a diffusion operator B."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "X^n \\to X \\quad \\text{in } L^2([0, T] \\times \\Omega; H)",
+    "explanation": "This indicates the convergence of a sequence of solutions X^n to a limit solution X in the L^2 space over the product of the time interval [0, T], the sample space \u03a9, and the Hilbert space H. This is a statement about the weak convergence of the solutions."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "dX_t^\\varepsilon \\in \\left( \\int_\\mathcal{O} J^\\varepsilon (\\cdot - \\xi) |X_t^\\varepsilon (\\xi) - X_t^\\varepsilon (\\cdot)|^{p-2}(X_t^\\varepsilon (\\xi) - X_t^\\varepsilon (\\cdot)) \\, d\\xi \\right) dt + B(X_t^\\varepsilon) dW_t",
+    "explanation": "This is a stochastic partial differential equation (SPDE) representing a nonlocal p-Laplace equation with a regularization parameter \u03b5. It describes the evolution of a process X_t^\u03b5, where the deterministic term involves a nonlocal integral operator with kernel J^\u03b5, and the stochastic term is similar to the previous SPDE."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "J^\\varepsilon (z) = \\frac{C}{\\varepsilon^{p+d}} J\\left(\\frac{z}{\\varepsilon}\\right)",
+    "explanation": "This formula defines a rescaled kernel J^\u03b5(z) based on an original kernel J(z), a normalization constant C, a parameter p, and the dimension d. The parameter \u03b5 controls the scale of the kernel, making it a 'nonlocal approximation' parameter."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "dX_t \\in \\text{div} (|\\nabla X_t|^{p-2}\\nabla X_t) \\, dt + dW_t",
+    "explanation": "This is a stochastic partial differential equation (SPDE) describing the evolution of a process X_t over time, where the change in X_t is influenced by a p-Laplacian term (a nonlinear diffusion operator) and a Wiener process (random noise)."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "dX_t \\in \\text{div} (\\text{sgn}(\\nabla X_t)) \\, dt + B(X_t)dW_t",
+    "explanation": "This is another stochastic partial differential equation (SPDE) representing the evolution of a process X_t. It involves a sign function of the gradient of X_t (related to total variation flow) and a multiplicative noise term B(X_t)dW_t, where B(X_t) is a function of X_t."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "A \\lesssim B",
+    "explanation": "This notation means that A is less than or equal to a constant multiple of B, i.e., there exists a constant C >= 0 such that A <= CB."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "r^{[m]} := |r|^{m-1}r \\quad \\forall r \\in \\mathbb{R}",
+    "explanation": "This defines a function r^[m] which takes a real number r and raises its absolute value to the power of (m-1), then multiplies it by r. This is equivalent to r^m if m is an odd integer, and |r|^m if m is an even integer, but more generally it preserves the sign of r."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{sgn}(\\xi) := \\begin{cases} \\frac{\\xi}{|\\xi|} & \\text{if } \\xi \\neq 0 \\\\ B_1(0) & \\text{if } \\xi = 0, \\end{cases}",
+    "explanation": "This defines the sign function, sgn(xi). If xi is not zero, it returns xi divided by its absolute value (i.e., +1 for positive xi, -1 for negative xi). If xi is zero, it returns B_1(0), which is likely a set or a specific value representing the subgradient of the absolute value function at zero, indicating a maximal monotone extension of the sign function."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\tilde{v}(\\xi) = \\begin{cases} v(\\xi) & \\text{if } x \\in O \\\\ 0 & \\text{otherwise.} \\end{cases}",
+    "explanation": "This defines an extended function `v_tilde` which is equal to `v` inside the domain `O` and zero outside of it."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "M_O(v) := \\frac{1}{|O|} \\int_O v(\\xi)\\,d\\xi,",
+    "explanation": "This computes the average value of the function `v` over the domain `O`, where `|O|` is the measure (volume) of `O`."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\|u\\|_{TV} := \\sup \\left\\{ \\int_O u\\operatorname{div}\\eta\\,d\\xi : \\eta \\in C_0^\\infty(O; \\mathbb{R}^d), \\|\\eta\\|_{L^\\infty} \\le 1 \\right\\}",
+    "explanation": "This defines the total variation semi-norm of a function `u`, which is the supremum of the integral of `u` times the divergence of a test function `eta`, where `eta` is a compactly supported smooth vector field with an L-infinity norm less than or equal to 1."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "BV := \\{u \\in L^1(O) : \\|u\\|_{TV} < \\infty\\}",
+    "explanation": "This defines the space of functions of bounded variation (BV) as the set of all functions `u` in L1(O) whose total variation semi-norm is finite."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "dX_t \\in -\\partial\\varphi(X_t)\\,dt + B(X_t)\\,dW_t,",
+    "explanation": "This is a stochastic partial differential equation (SPDE) describing the evolution of `X_t`, where `partial_phi(X_t)` is the subdifferential of a convex function `phi`, and `B(X_t)dW_t` is a stochastic integral term involving a Wiener process `W_t`."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\|B(x) - B(y)\\|_{L_2(U,H)} \\le L \\|x - y\\|_H.",
+    "explanation": "This states that the operator `B` is Lipschitz continuous with constant `L`, meaning the distance between `B(x)` and `B(y)` in the space of Hilbert-Schmidt operators is bounded by `L` times the distance between `x` and `y` in the Hilbert space `H`."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\operatorname{ess\\,sup}_{t \\in [0,T]} \\mathbb{E}\\|X_t\\|_H^2 + \\mathbb{E} \\int_0^T \\varphi(X_r)\\,dr \\le C(\\mathbb{E}\\|x_0\\|_H^2 + 1).",
+    "explanation": "This inequality provides a regularity condition for the solution `X_t` of the SPDE. It states that the essential supremum of the expected squared norm of `X_t` plus the expected integral of `phi(X_r)` is bounded by a constant `C` times the expected squared norm of the initial condition `x_0` plus 1."
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "Z_t := Z_0 + \\int_0^t G_r\\,dr + \\int_0^t F_r\\,dW_r \\quad \\forall t \\in [0,T],",
+    "explanation": "This defines a test function `Z_t` as the sum of an initial value `Z_0`, an integral of a deterministic function `G_r`, and a stochastic integral of a function `F_r` with respect to the Wiener process `W_r`."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Pr(a_j^{(l+1)} = a_i^{(l)}) = p_i = pq^{n-i}, (i = 1,2,...,n).",
+    "explanation": "This formula calculates the probability that the activation of unit j in layer l+1 is equal to the activation of unit i in layer l. This probability, denoted as p_i, is determined by a binomial distribution where p is the probability of success (a unit being kept) and q is the probability of failure (a unit being dropped), with n being the total number of units."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "a_j^{(l+1)} = a_i^{(l)}, \\text{ where } i \\sim \\text{Multinomial}(p_0, p_1, p_2,..., p_n).",
+    "explanation": "This equation states that the activation of unit j in layer l+1 is equal to the activation of unit i in layer l, where the index i is chosen from a multinomial distribution with probabilities p_0, p_1, ..., p_n. This describes how the pooled output is selected from the available activations in the previous layer based on their probabilities."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "C = (1+t)^{rs/t} = (\\sqrt[t]{1+t})^{rs} = b(t)^{rs}.",
+    "explanation": "This formula calculates the total number of possibly trained models, C, at a given layer. It depends on the size of the feature map (s), the number of feature maps (r), and the size of the pooling regions (t). The term b(t) represents a base value derived from the pooling region size."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "a_j^{(l+1)} = p \\times \\max(a_1^{(l)}, ..., a_i^{(l)}, ..., a_n^{(l)}).",
+    "explanation": "This equation describes a 'scaled max-pooling' operation. The activation of unit j in layer l+1 is computed as the maximum activation among all units in layer l within a pooling region, scaled by a probability p (likely the retaining probability of a unit)."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "a_j^{(l+1)} = \\sum_{i=0}^{n} p_i a_i^{(l)} = \\sum_{i=1}^{n} p_i a_i^{(l)}.",
+    "explanation": "This formula represents probabilistic weighted pooling. The activation of unit j in layer l+1 is calculated as a weighted sum of the activations of units in layer l, where each activation a_i^(l) is weighted by its corresponding probability p_i. The summation can start from i=0 or i=1 depending on whether p_0 (the probability of all units being dropped) is included in the sum of activations."
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "m_k^{(l)}(i) \\sim \\text{Bernoulli}(p),",
+    "explanation": "This formula describes the forward propagation with dropout in a convolutional layer. It states that a binary mask m_k^(l)(i) for unit i in feature map k of layer l is drawn from a Bernoulli distribution with probability p. This mask determines whether a unit is kept (1) or dropped (0) during training."
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "y = \\mathcal{F}(x, \\{W_i\\}) + x.",
+    "explanation": "This equation defines the output 'y' of a residual learning block as the sum of a residual function 'F' applied to the input 'x' and a set of weights 'Wi', and the original input 'x' itself. This represents an identity mapping with a residual component."
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "y = \\mathcal{F}(x, \\{W_i\\}) + W_s x.",
+    "explanation": "This equation is a generalization of the previous one. It defines the output 'y' as the sum of a residual function 'F' applied to the input 'x' and a set of weights 'Wi', and a linear projection of the input 'x' using a weight matrix 'Ws'. This projection 'Ws' is used when the dimensions of 'x' and 'F(x)' do not match, for example, when changing the number of input/output channels."
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathcal{F} = W_2 \\sigma(W_1 x)",
+    "explanation": "This equation defines a specific form of the residual function 'F' for a two-layer block. It involves two weight matrices 'W1' and 'W2', and a non-linear activation function 'sigma' (like ReLU), applied sequentially to the input 'x'."
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "y = W_1 x + x",
+    "explanation": "This equation describes the output 'y' when the residual function 'F' is a single linear layer (W1x). In this case, the output is the sum of the linear transformation of the input 'x' and the input 'x' itself."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V",
+    "explanation": "This formula computes the scaled dot-product attention. It takes a query matrix Q, a key matrix K, and a value matrix V as input. It first calculates the dot product of Q and the transpose of K, then scales this result by dividing by the square root of the dimension of the keys (d_k). A softmax function is applied to these scaled dot products to obtain attention weights, which are then multiplied by the value matrix V to produce the final attention output."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "q \\cdot k = \\sum_{i=1}^{d_k} q_i k_i",
+    "explanation": "This formula defines the dot product of two vectors, q and k, as the sum of the products of their corresponding components from i=1 to d_k. This is used to illustrate how dot products can grow large in magnitude."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{MultiHead}(Q, K, V) = \\text{Concat}(\\text{head}_1, ..., \\text{head}_h)W^O",
+    "explanation": "This equation defines the Multi-Head Attention mechanism. It computes the concatenation of multiple 'heads' (individual attention calculations) and then projects this concatenated output through a linear transformation matrix W^O."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{head}_i = \\text{Attention}(QW_i^Q, KW_i^K, VW_i^V)",
+    "explanation": "This equation defines a single 'head' within the Multi-Head Attention. It computes an attention function using linearly transformed queries (QW_i^Q), keys (KW_i^K), and values (VW_i^V)."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "W_i^Q \\in \\mathbb{R}^{d_{\\text{model}} \\times d_k}, W_i^K \\in \\mathbb{R}^{d_{\\text{model}} \\times d_k}, W_i^V \\in \\mathbb{R}^{d_{\\text{model}} \\times d_v}",
+    "explanation": "These expressions define the dimensions of the projection matrices W_i^Q, W_i^K, and W_i^V. They are used to project the queries, keys, and values into a lower-dimensional space for each attention head. d_model is the model's input/output dimension, d_k is the dimension of keys, and d_v is the dimension of values."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "W^O \\in \\mathbb{R}^{hd_v \\times d_{\\text{model}}}",
+    "explanation": "This expression defines the dimension of the output projection matrix W^O. It projects the concatenated output of all attention heads back to the model's original dimension d_model. Here, h is the number of attention heads and d_v is the dimension of values for each head."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "d_k = d_v = d_{\\text{model}}/h = 64",
+    "explanation": "This equation specifies the dimensions of the keys (d_k) and values (d_v) for each attention head. It states that these dimensions are equal to the model's dimension (d_model) divided by the number of attention heads (h), which in this specific case is 64."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{FFN}(x) = \\max(0, xW_1+b_1)W_2 + b_2",
+    "explanation": "This equation defines the Position-wise Feed-Forward Network (FFN). It takes an input x, applies a linear transformation (xW_1 + b_1), then a ReLU activation function (max(0, .)), and finally another linear transformation (multiplying by W_2 and adding b_2)."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(n^2 \\cdot d)",
+    "explanation": "This represents the computational complexity per layer for Self-Attention, where 'n' is the sequence length and 'd' is the representation dimension."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(n \\cdot d^2)",
+    "explanation": "This represents the computational complexity per layer for Recurrent layers, where 'n' is the sequence length and 'd' is the representation dimension."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(k \\cdot n \\cdot d^2)",
+    "explanation": "This represents the computational complexity per layer for Convolutional layers, where 'k' is the kernel size, 'n' is the sequence length, and 'd' is the representation dimension."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(r \\cdot n \\cdot d)",
+    "explanation": "This represents the computational complexity per layer for restricted Self-Attention, where 'r' is the size of the neighborhood, 'n' is the sequence length, and 'd' is the representation dimension."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(1)",
+    "explanation": "This represents a constant number of sequential operations for Self-Attention."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(n)",
+    "explanation": "This represents 'n' sequential operations for Recurrent layers, where 'n' is the sequence length."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(1)",
+    "explanation": "This represents a constant number of sequential operations for Convolutional layers."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(1)",
+    "explanation": "This represents a constant number of sequential operations for restricted Self-Attention."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(n)",
+    "explanation": "This represents the maximum path length for Self-Attention, where 'n' is the sequence length."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(n)",
+    "explanation": "This represents the maximum path length for Recurrent layers, where 'n' is the sequence length."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(\\log_k(n))",
+    "explanation": "This represents the maximum path length for Convolutional layers, where 'k' is the kernel size and 'n' is the sequence length."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "O(n/r)",
+    "explanation": "This represents the maximum path length for restricted Self-Attention, where 'n' is the sequence length and 'r' is the size of the neighborhood."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "PE_{(pos,2i)} = sin(pos/10000^{2i/d_{model}})",
+    "explanation": "This formula calculates the positional encoding for even dimensions (2i) using a sine function, where 'pos' is the position, 'i' is the dimension index, and 'd_model' is the model's dimension."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "PE_{(pos,2i+1)} = cos(pos/10000^{2i/d_{model}})",
+    "explanation": "This formula calculates the positional encoding for odd dimensions (2i+1) using a cosine function, where 'pos' is the position, 'i' is the dimension index, and 'd_model' is the model's dimension."
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "\\text{lrate} = d_{\\text{model}}^{-0.5} \\cdot \\min(\\text{step\\_num}^{-0.5}, \\text{step\\_num} \\cdot \\text{warmup\\_steps}^{-1.5})",
+    "explanation": "This formula computes the learning rate (lrate) for the Adam optimizer. It is determined by the model's dimensionality (d_model) raised to the power of -0.5, multiplied by the minimum of two terms: the current step number (step_num) raised to the power of -0.5, and the current step number multiplied by the number of warmup steps (warmup_steps) raised to the power of -1.5. This results in a learning rate that increases linearly during the warmup phase and then decreases proportionally to the inverse square root of the step number."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathcal{F}(\\theta, \\phi) = \\mathbb{E}_{q_\\phi}[\\log q_\\phi(\\mathbf{z}|\\mathbf{x}) - \\log p_\\theta(\\mathbf{x}, \\mathbf{z})]\n= \\mathbb{E}_{q_0}[\\log q_0(\\mathbf{z}_0|\\mathbf{x}) - \\log p_\\theta(\\mathbf{x}, \\mathbf{z})]\n- \\mathbb{E}_{q_0}\\left[\\sum_{k=1}^K \\log \\det\\left(\\frac{\\partial f_k(\\mathbf{z}_{k-1}; \\lambda_k(\\mathbf{x}))}{\\partial \\mathbf{z}_{k-1}}\\right)\\right].",
+    "explanation": "This equation defines the variational objective function, which is a common objective in variational inference. It aims to minimize the Kullback-Leibler divergence between a variational posterior distribution and the true posterior distribution. The first two terms represent the expected log-likelihood of the data under the model and the expected log-prior of the latent variables. The third term is a sum of the log-determinants of the Jacobians of the normalizing flow transformations, which accounts for the change of variables."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z}' = \\mathbf{z} + \\mathbf{u}h(\\mathbf{w}^T\\mathbf{z} + b).",
+    "explanation": "This equation describes a single transformation in a planar normalizing flow. It computes a new latent variable z' by adding a non-linear transformation of the original latent variable z to itself. The transformation involves a vector u, an activation function h, a weight vector w, and a bias b."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\det\\left(\\frac{\\partial \\mathbf{z}'}{\\partial \\mathbf{z}}\\right) = \\det(\\mathbf{I} + \\mathbf{u}h'(\\mathbf{w}^T\\mathbf{z} + b)\\mathbf{w}^T)\n= 1 + \\mathbf{u}^T h'(\\mathbf{w}^T\\mathbf{z} + b)\\mathbf{w}.",
+    "explanation": "This equation provides the Jacobian determinant for the planar flow transformation defined in the previous equation. It shows how to compute the determinant of the Jacobian matrix, which is crucial for calculating the change of variables in normalizing flows. The second line simplifies the determinant calculation using the matrix determinant lemma."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z}' = \\mathbf{z} + \\mathbf{A}h(\\mathbf{B}\\mathbf{z} + \\mathbf{b}).",
+    "explanation": "This equation defines a more general transformation, similar to a single-layer Multi-Layer Perceptron (MLP) with a residual connection. It computes a new latent variable z' by adding a non-linear transformation of z to itself, where the transformation involves matrices A and B, an activation function h, and a bias vector b."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\det (\\mathbf{I}_D + \\mathbf{A}\\mathbf{B}) = \\det (\\mathbf{I}_M + \\mathbf{B}\\mathbf{A}).",
+    "explanation": "This is Sylvester's determinant identity. It states that for matrices A and B of compatible dimensions, the determinant of (Identity matrix of dimension D + AB) is equal to the determinant of (Identity matrix of dimension M + BA). This identity is useful for simplifying determinant calculations, especially when one of the matrices is much smaller than the other."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\det\\left(\\frac{\\partial \\mathbf{z}'}{\\partial \\mathbf{z}}\\right) = \\det (\\mathbf{I}_M + \\text{diag} (h'(\\mathbf{B}\\mathbf{z} + \\mathbf{b})) \\mathbf{B}\\mathbf{A}).",
+    "explanation": "This equation provides the Jacobian determinant for the more general transformation defined in equation (10), using Sylvester's determinant identity. It shows how to compute the determinant of the Jacobian matrix, which involves the identity matrix, the derivative of the activation function h', and the matrices B and A."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z}' = \\mathbf{z} + \\mathbf{Q}\\mathbf{R}h(\\tilde{\\mathbf{R}}\\mathbf{Q}^T\\mathbf{z} + \\mathbf{b}) = \\phi(\\mathbf{z}).",
+    "explanation": "This equation defines a special case of the general transformation from equation (10) that ensures invertibility. It computes a new latent variable z' using matrices Q, R, and R-tilde, an activation function h, and a bias vector b. Q is an orthonormal matrix, and R and R-tilde are upper triangular matrices."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{Q} = (\\mathbf{q}_1 \\dots \\mathbf{q}_M)",
+    "explanation": "This equation defines the matrix Q as a concatenation of column vectors q1 through qM. These column vectors are orthonormal, meaning they are mutually orthogonal and have unit length."
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\det \\mathbf{J} = \\det (\\mathbf{I}_M + \\text{diag} (h'(\\tilde{\\mathbf{R}}\\mathbf{Q}^T\\mathbf{z} + \\mathbf{b})) \\tilde{\\mathbf{R}}\\mathbf{Q}^T\\mathbf{Q}\\mathbf{R})\n= \\det (\\mathbf{I}_M + \\text{diag} (h'(\\tilde{\\mathbf{R}}\\mathbf{Q}^T\\mathbf{z} + \\mathbf{b})) \\tilde{\\mathbf{R}}\\mathbf{R}).",
+    "explanation": "This equation provides the Jacobian determinant for the specialized transformation defined in equation (13). It simplifies the calculation of the determinant using the properties of orthonormal matrices (Q^T Q = I) and Sylvester's determinant identity. The final form involves the identity matrix, the derivative of the activation function h', and the matrices R-tilde and R."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "D_{KL}(q_{\\phi}(Z \\mid X, S) \\mid\\| p_{\\theta}(Z \\mid X, S)).",
+    "explanation": "This computes the Kullback-Leibler divergence between the variational posterior distribution q_phi(Z|X,S) and the prior distribution p_theta(Z|X,S). It quantifies the information gain when going from the prior to the posterior, representing the variational gap in a Variational Autoencoder (VAE)."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mu_{P} = \\int_{\\Omega} \\phi(u) P(du).",
+    "explanation": "This defines the mean embedding of a probability distribution P into a Reproducing Kernel Hilbert Space (RKHS). It computes the expected value of the feature map phi(u) under the distribution P, effectively mapping the distribution P to a point mu_P in the RKHS."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\forall(f, g) \\in \\mathcal{H} \\times \\mathcal{K}, E f(u) g(v) = \\langle f(u), C_{uv} g(v) \\rangle_{\\mathcal{H}} = \\langle f \\otimes g, C_{uv} \\rangle_{\\mathcal{H} \\otimes \\mathcal{K}}.",
+    "explanation": "This equation describes the relationship between the expectation of the product of two functions f and g (where f is from RKHS H and g from RKHS K) and the cross-covariance operator C_uv. It states that the expectation E[f(u)g(v)] can be expressed as an inner product in H involving C_uv and g(v), or as an inner product in the tensor product space H\u2297K involving the tensor product of f and g, and C_uv."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\widehat{\\text{HSIC}}_{n}(P) = \\frac{1}{n^{2}} \\sum_{i, j} k(u_{i}, u_{j}) l(v_{i}, v_{j}) + \\frac{1}{n^{4}} \\sum_{i, j, k, l} k(u_{i}, u_{j}) l(v_{k}, v_{l}) - \\frac{2}{n^{3}} \\sum_{i, j, k} k(u_{i}, u_{j}) l(v_{k}, v_{k}).",
+    "explanation": "This is a biased empirical estimator for the Hilbert-Schmidt Independence Criterion (HSIC). It computes a measure of statistical dependence between two random variables u and v, based on their samples (u_i, v_i), using kernel functions k and l. A higher value indicates stronger dependence."
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "D_{KL}(q_{\\phi}(Z \\mid X, S) \\| p_{\\theta}(Z \\mid X, S)) = \\sum_{k} D_{KL}(q_{\\phi}(z^{k} \\mid X, S) \\| p_{\\theta}(z^{k} \\mid X, S)) + \\mathbb{E}_{q_{\\phi}(Z \\mid X, S)} \\log \\frac{\\prod_{k} p_{\\theta}(z^{k} \\mid X, S)}{p_{\\theta}(Z \\mid X, S)}",
+    "explanation": "This equation decomposes the Kullback-Leibler (KL) divergence between a variational posterior distribution q_phi(Z|X,S) and a true posterior distribution p_theta(Z|X,S). It shows that the total KL divergence can be broken down into a sum of KL divergences for individual components (z^k) of Z, plus an additional term that quantifies the misspecification of the mean-field assumption (i.e., how much the product of marginals deviates from the joint distribution)."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "a_t \\sim \\pi(s_t) = \\frac{\\pi_L(s_t) \\times \\pi_H(s_t)}{\\Sigma_{a \\in A} \\pi_L(a|s_t) \\times \\pi_H(a|s_t)}",
+    "explanation": "This formula defines how an action `a_t` is sampled from a mixed policy `\u03c0(s_t)`. It combines a learned policy `\u03c0_L(s_t)` with an advisory policy `\u03c0_H(s_t)`. The numerator is the product of the learned policy and the advisory policy for a given state `s_t`. The denominator is a normalization term, summing the product of the learned policy and advisory policy over all possible actions `a` in the action space `A` for the given state `s_t`. This ensures that the resulting `\u03c0(s_t)` is a valid probability distribution."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "h_1 = \\tanh(\\mathbf{W}_1\\mathbf{s} + \\mathbf{b}_1)",
+    "explanation": "This computes the output of the first hidden layer (h_1) in a neural network. It applies a hyperbolic tangent (tanh) activation function to the weighted sum of the input state (s) and the bias (b_1) for the first layer."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\hat{y} = \\sigma(\\mathbf{W}_2\\mathbf{h}_1 + \\mathbf{b}_2) \\circ \\pi_H",
+    "explanation": "This computes an intermediate output (\u0177) of the neural network. It applies a sigmoid activation function (\u03c3) to the weighted sum of the first hidden layer's output (h_1) and the bias (b_2) for the second layer, and then performs an element-wise product (\u2218) with the advisory policy (\u03c0_H)."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "y = \\frac{\\hat{y}}{\\mathbf{1}^T\\hat{y}}",
+    "explanation": "This normalizes the intermediate output (\u0177) to produce the final output (y). It divides \u0177 by the sum of its elements (represented by the dot product of a vector of ones (1) and \u0177), effectively converting \u0177 into a probability distribution."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Q_{k+1}^Q(s_t, a_t) = Q_k^Q(s_t, a_t) + \\alpha(r_t + \\max_{a'} Q_k^Q(s_{t+1}, a') - Q_k^Q(s_t, a_t))",
+    "explanation": "This is the Q-Learning update rule. It calculates the new Q-value for a state-action pair (s_t, a_t) based on the current Q-value, the immediate reward (r_t), the maximum Q-value of the next state (s_{t+1}) over all possible actions (a'), and a learning rate (alpha)."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Q_{k+1}^S(s_t, a_t) = Q_k^S(s_t, a_t) + \\alpha(r_t + Q_k^S(s_{t+1}, a_{t+1}) - Q_k^S(s_t, a_t))",
+    "explanation": "This is the SARSA update rule. It calculates the new Q-value for a state-action pair (s_t, a_t) based on the current Q-value, the immediate reward (r_t), the Q-value of the next state-action pair (s_{t+1}, a_{t+1}) chosen by the current policy, and a learning rate (alpha)."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Q^Q(s_1, a_1) = 1",
+    "explanation": "This equation states that the Q-value for state s1 and action a1, using Q-Learning, is 1 after convergence."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Q^Q(s_1, a_2) = 0 + \\max_{a'} Q^Q(s_2, a') = 10",
+    "explanation": "This equation states that the Q-value for state s1 and action a2, using Q-Learning, is 0 plus the maximum Q-value of state s2 over all possible actions, which equals 10 after convergence."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Q^S(s_1, a_1) = 1",
+    "explanation": "This equation states that the Q-value for state s1 and action a1, using SARSA, is 1 after convergence."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "Q^S(s_1, a_2) = 0 + Q^S(s_2, a_2^{\\text{advice}}) = -10",
+    "explanation": "This equation states that the Q-value for state s1 and action a2, using SARSA, is 0 plus the Q-value of state s2 and the advised action a2, which equals -10 after convergence."
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\pi(s) = \\begin{cases} \\frac{(1 - \\epsilon) \\times 0.01}{(1 - \\epsilon) \\times 0.01 + \\epsilon \\times 0.99}, \\frac{\\epsilon \\times 0.99}{(1 - \\epsilon) \\times 0.01 + \\epsilon \\times 0.99} \\\\ \\frac{0.01 - 0.01 \\times \\epsilon}{0.01 + 0.98 \\times \\epsilon}, \\frac{0.99 \\times \\epsilon}{0.01 + 0.98 \\times \\epsilon} \\end{cases}",
+    "explanation": "This equation defines the mixed policy pi(s) for a given state s, which combines an epsilon-greedy policy (pi_L(s) = {1-epsilon, epsilon}) with a stochastic advice policy (pi_H(s) = {0.01, 0.99}). The first line shows the probabilities for the two actions based on the weighted sum of the epsilon-greedy and advice probabilities. The second line simplifies these probabilities algebraically."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "f_{x_k}(x; S_k) := f(x_k; S_k) + \\langle g_k, x - x_k \\rangle",
+    "explanation": "This equation defines a linear approximation of the instantaneous function f around the point x_k. It states that the model function f_xk(x; S_k) is equal to the value of f at (x_k; S_k) plus the inner product of a gradient g_k and the difference between x and x_k."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "x_{k+1} = \\operatorname{argmin}_{x \\in \\mathcal{X}} \\left\\{ f(x; S_k) + \\frac{1}{2\\alpha_k} \\|x - x_k\\|^2 \\right\\}",
+    "explanation": "This equation describes an iteration step where the next point x_{k+1} is found by minimizing a regularized function. Specifically, it minimizes the sum of the function f(x; S_k) and a quadratic regularization term (1/(2*alpha_k)) * ||x - x_k||^2 over the domain X. This is a proximal point iteration."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "x_{k+1} := \\operatorname{argmin}_{x \\in \\mathcal{X}} \\left\\{ f_{x_k}(x; S_k) + \\frac{1}{2\\alpha_k} \\|x - x_k\\|^2 \\right\\}",
+    "explanation": "This equation defines the update rule for the APROX algorithm. It states that the next iterate x_{k+1} is the argument that minimizes the sum of the model function f_xk(x; S_k) and a quadratic regularization term (1/(2*alpha_k)) * ||x - x_k||^2 over the domain X."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "f_x(x; s) = f(x; s)",
+    "explanation": "This condition states that the model function f_x(x; s) must be equal to the original function f(x; s) when evaluated at the point x."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "f_x(y; s) \\le f(y; s)",
+    "explanation": "This condition states that the model function f_x(y; s) must be less than or equal to the original function f(y; s) for all y."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\partial_y f_x(y; s)|_{y=x} \\subseteq \\partial_x f(x; s)",
+    "explanation": "This equation describes a containment property for the subgradients. It states that the subgradient of the model function f_x with respect to y, evaluated at y=x, is a subset of the subgradient of the original function f with respect to x, evaluated at x."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "f_x(y; s) \\ge \\inf_{z \\in \\mathcal{X}} f(z; s).",
+    "explanation": "This inequality states that the value of the model function f_x at point y for sample s is greater than or equal to the infimum (greatest lower bound) of the original function f over all possible points z in the set X for the same sample s."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "f_x(y; s) := \\max \\left\\{ f(x; s) + \\langle f'(x; s), y - x \\rangle, \\inf_{z \\in \\mathcal{X}} f(z; s) \\right\\}.",
+    "explanation": "This equation defines the truncated model function f_x(y; s) as the maximum of two terms: the first term is a linear approximation of the function f around point x, and the second term is the infimum of the function f over all possible points z in the set X for the given sample s. This ensures that the model function is always at least as large as the global minimum of the original function."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "x_\\alpha := \\operatorname{argmin}_{x \\in \\mathcal{X}} \\left\\{ f_{x_0}(x; s) + \\frac{1}{2\\alpha} \\|x - x_0\\|^2 \\right\\},",
+    "explanation": "This equation defines x_alpha as the argument x that minimizes the sum of two terms: the model function f_x0(x; s) (centered at x0) and a quadratic penalty term that encourages x to stay close to x0, scaled by 1/(2*alpha). This is a proximal operator-like update."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "f(x_\\alpha; s) \\le f_{x_0}(x_\\alpha; s) + \\frac{1-\\epsilon}{2\\alpha} \\|x_\\alpha - x_0\\|^2 + C(s)\\alpha.",
+    "explanation": "This inequality provides an upper bound for the true function value f(x_alpha; s). It states that f(x_alpha; s) is less than or equal to the model function f_x0(x_alpha; s) plus a scaled quadratic term involving the distance between x_alpha and x0, and an additional term C(s)*alpha, where epsilon is a positive constant and C(s) is a function of the sample s."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "x_\\alpha^i := \\operatorname{argmin}_{y \\in \\mathcal{X}} \\left\\{ f_x^{i-1}(y) + \\frac{1}{2\\alpha} \\|y - x\\|^2 \\right\\}",
+    "explanation": "This equation defines the i-th iteration of x_alpha as the argument y that minimizes the sum of the previous iteration's model function f_x^(i-1)(y) and a quadratic penalty term that encourages y to stay close to x, scaled by 1/(2*alpha). This is part of an iterative optimization process."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "f_x^i(y) := \\max \\left\\{ f_x^{i-1}(y; s), f(x_\\alpha^i; s) + \\langle f'(x_\\alpha^i; s), y - x_\\alpha^i \\rangle \\right\\}.",
+    "explanation": "This equation defines the i-th iteration of the model function f_x^i(y) as the maximum of two terms: the previous iteration's model function f_x^(i-1)(y; s) and a linear approximation of the true function f around the point x_alpha^i. This iteratively constructs a lower piecewise-linear model."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}\\left[\\left\\|x_{k+1}-x^{*}\\right\\|^{2} \\mid \\mathcal{F}_{k-1}\\right] \\leq\\left\\|x_{k}-x^{*}\\right\\|^{2}+\\alpha_{k}^{2}\\left(\\frac{\\sigma^{2}}{\\epsilon}+\\mathbb{E}[C(S)]\\right)",
+    "explanation": "This formula describes an upper bound on the expected squared distance between the next iterate `x_{k+1}` and an optimal solution `x*`, given the information up to `k-1`. It states that this expected squared distance is less than or equal to the current squared distance between `x_k` and `x*`, plus a term involving `alpha_k^2` (likely a step size or learning rate squared) and a constant related to variance `sigma^2`, a parameter `epsilon`, and the expected cost `E[C(S)]`."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}[\\operatorname{dist}(x_{k+1}, \\mathcal{X}^{*})^{2} \\mid \\mathcal{F}_{k-1}] \\leq \\operatorname{dist}(x_{k}, \\mathcal{X}^{*})^{2}+\\alpha_{k}^{2}\\left(\\frac{\\sigma^{2}}{\\epsilon}+\\mathbb{E}[C(S)]\\right)",
+    "explanation": "This formula provides an upper bound on the expected squared distance from the next iterate `x_{k+1}` to the set of optimal solutions `X*`, given the information up to `k-1`. It indicates that this expected squared distance is less than or equal to the current squared distance from `x_k` to `X*`, plus a term involving `alpha_k^2` (likely a step size or learning rate squared) and a constant related to variance `sigma^2`, a parameter `epsilon`, and the expected cost `E[C(S)]`."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}[\\operatorname{dist}(x_{k+1}, \\mathcal{X}^{*})^{2}] \\leq \\mathbb{E}[\\operatorname{dist}(x_{1}, \\mathcal{X}^{*})^{2}]+\\left(\\frac{\\sigma^{2}}{\\epsilon}+\\mathbb{E}[C(S)]\\right) \\sum_{i=1}^{k} \\alpha_{i}^{2}",
+    "explanation": "This formula gives an upper bound on the expected squared distance from the `(k+1)`-th iterate `x_{k+1}` to the set of optimal solutions `X*`. It states that this expected squared distance is less than or equal to the expected squared distance of the first iterate `x_1` to `X*`, plus a term that is the sum of squared step sizes `alpha_i^2` up to `k`, multiplied by a constant related to variance `sigma^2`, a parameter `epsilon`, and the expected cost `E[C(S)]`."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}[A_{k+1} \\mid \\mathcal{F}_{k}] \\leq(1+B_{k}) A_{k}+C_{k}-D_{k}",
+    "explanation": "This formula is part of the Robbins-Siegmund almost supermartingale convergence lemma. It describes a condition on a sequence of non-negative random variables `A_k`, `B_k`, `C_k`, `D_k` adapted to a filtration `F_k`. Specifically, it states that the conditional expectation of `A_{k+1}` given `F_k` is less than or equal to `(1+B_k)A_k + C_k - D_k`."
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 8,
+    "content_type": "formulas",
+    "latex": "\\sup _{k \\in \\mathbb{N}} \\operatorname{dist}(x_{k}, \\mathcal{X}^{*})<\\infty",
+    "explanation": "This formula states that the supremum (least upper bound) of the distance from `x_k` to the set of optimal solutions `X*` over all natural numbers `k` is finite. In simpler terms, it means that the sequence of iterates `x_k` remains bounded in distance from the optimal set `X*`."
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "f: \\mathbb{R}^d \\to \\mathbb{R}^{|C|}",
+    "explanation": "This equation defines a function 'f' that maps a d-dimensional real-valued vector (representing a word) to a real-valued vector whose dimension is equal to the number of concepts in set C. This function is intended to learn a meaningful mapping from word vectors to associated concepts."
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\text{rep}(i, c) = P(c|i) \\cdot P(i|c).",
+    "explanation": "This equation calculates the 'representativeness score' (rep) of an instance 'i' for a concept 'c'. It is computed as the product of the conditional probability of concept 'c' given instance 'i' (P(c|i)) and the conditional probability of instance 'i' given concept 'c' (P(i|c))."
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "content_type": "formulas",
+    "latex": "\\log \\text{rep}(i, c) - \\log P(i, c) = \\text{PMI}(i, c).",
+    "explanation": "This equation shows how Pointwise Mutual Information (PMI) between an instance 'i' and a concept 'c' can be derived from the logarithm of the representativeness score (rep(i,c)) and the logarithm of the probability of the instance given the concept (P(i,c)). Specifically, it states that the difference between the logarithm of the representativeness score and the logarithm of P(i,c) is equal to the PMI."
+  },
+  {
+    "source": "2008.06239v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "X_1 \\to \\text{True } X_1^* \\to \\text{False } \\dots X \\to",
+    "explanation": "This formula represents a prefix used for few-shot priming in classification tasks. It shows examples where an input $X_1$ maps to 'True', a different input $X_1^*$ maps to 'False', and then a general input $X$ is given, implying the model should predict its classification."
+  },
+  {
+    "source": "2008.06239v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "X_1 \\to s = v_1 X_1^* \\to s = \\text{None } \\dots X \\to s =",
+    "explanation": "This formula describes a value-based prefix for slot filling. It shows an example where an input $X_1$ maps to a slot $s$ with value $v_1$, another input $X_1^*$ maps to the slot $s$ with value 'None', and then a general input $X$ is given, implying the model should predict the value for slot $s$."
+  },
+  {
+    "source": "2008.06239v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "X_1 \\to Y_1 \\dots X_k \\to Y_k X \\to",
+    "explanation": "This formula represents a generative prefix used to instruct a model to generate natural language. It shows a sequence of input-output pairs ($X_1$ maps to $Y_1$, ..., $X_k$ maps to $Y_k$), followed by a new input $X$, implying the model should generate the corresponding output."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "L_t(\\theta) = E_t [L_t^{CLIP}(\\theta) + c_1 L_t^{VF}(\\theta) + c_2S[\\pi_\\theta](s_t)]",
+    "explanation": "This is the PPO (Proximal Policy Optimization) objective function, which is a combination of a clipped surrogate objective, a value function error term, and an entropy bonus. It computes the total loss to be optimized with respect to the policy parameters theta."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "L_t^{CLIP}(\\theta) = min(r_t(\\theta) \\hat{A}_t, clip(r_t(\\theta), 1 - \\epsilon, 1 + \\epsilon) \\hat{A}_t)",
+    "explanation": "This is the clipped surrogate objective function for PPO. It computes the minimum of two terms: the ratio of new to old policy probabilities times the advantage estimate, and a clipped version of this ratio times the advantage estimate. This clipping helps to prevent large policy updates."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "L_t^{VF}(\\theta) = (V_\\theta(s_t) - V_t^{targ})^2",
+    "explanation": "This is the value function loss, which computes the squared difference between the predicted value of the state by the critic network (V_theta(s_t)) and the target value (V_t^{targ}). This term is used to train the value function to accurately estimate the expected future rewards."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "r_t(\\theta) = \\pi_\\theta(a_t|s_t)/\\pi_{\\theta_{old}}(a_t|s_t)",
+    "explanation": "This computes the ratio of the probability of taking action a_t in state s_t under the new policy (pi_theta) to the probability of taking the same action in the same state under the old policy (pi_theta_old). This ratio is a key component of the PPO objective function."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\theta_{old} \\leftarrow \\theta",
+    "explanation": "This updates the old policy parameters (theta_old) to be equal to the current policy parameters (theta). This is done after each optimization step to keep track of the policy before the update."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathcal{P} \\leftarrow \\emptyset, \\mathcal{C} \\leftarrow \\emptyset",
+    "explanation": "This initializes the performance map (P) and the collection of controllers (C) as empty sets. These are fundamental data structures in the MAP-Elites algorithm."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "x' \\leftarrow \\text{behavioral\\_descriptor(simu}(c'))",
+    "explanation": "This computes the behavioral descriptor (x') for a given controller (c') by simulating its performance. The behavioral descriptor characterizes the behavior of the controller."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "p' \\leftarrow \\text{performance(simu}(c'))",
+    "explanation": "This computes the performance (p') of a given controller (c') by simulating its performance. The performance typically represents a fitness or reward value."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathcal{P}(x') \\leftarrow p'",
+    "explanation": "This updates the performance map (P) by assigning the performance (p') to the corresponding behavioral descriptor (x'). This means that for a given behavior, the map stores the best performance found so far."
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathcal{C}(x') \\leftarrow c'",
+    "explanation": "This updates the collection of controllers (C) by associating the controller (c') with its behavioral descriptor (x'). This means that for a given behavior, the map stores the controller that achieved the best performance."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\nabla \\cdot \\mathbf{u} = 0,",
+    "explanation": "This is the continuity equation for an incompressible fluid, stating that the divergence of the velocity field (u) is zero, implying conservation of mass."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\mathbf{u}}{\\partial t} + \\mathbf{u} \\cdot \\nabla \\mathbf{u} = -\\frac{1}{\\rho} \\nabla \\pi + \\nu \\nabla^2 \\mathbf{u} - \\mathbf{i} \\frac{1}{\\rho} \\frac{dP}{dx} + \\mathbf{k} B,",
+    "explanation": "This is the Navier-Stokes equation for momentum conservation, describing the change in fluid velocity (u) over time due to pressure gradients (\u03c0), viscous forces (\u03bd\u2207\u00b2u), an imposed pressure gradient (dP/dx), and buoyancy (B)."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial T}{\\partial t} + \\mathbf{u} \\cdot \\nabla T = \\frac{L_v}{c_p} C_d + \\nu_T \\nabla^2 T,",
+    "explanation": "This is the transport equation for temperature (T), showing its change over time due to advection (u\u00b7\u2207T), latent heat release from condensation (L_v/c_p C_d), and thermal diffusion (\u03bd_T\u2207\u00b2T)."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial q_v}{\\partial t} + \\mathbf{u} \\cdot \\nabla q_v = -C_d + \\nu_v \\nabla^2 q_v,",
+    "explanation": "This is the transport equation for water vapor mixing ratio (q_v), showing its change over time due to advection (u\u00b7\u2207q_v), consumption by condensation (-C_d), and vapor diffusion (\u03bd_v\u2207\u00b2q_v)."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial q_l}{\\partial t} + \\mathbf{u} \\cdot \\nabla q_l = C_d + \\nu_v \\nabla^2 q_l,",
+    "explanation": "This is the transport equation for liquid water mixing ratio (q_l), showing its change over time due to advection (u\u00b7\u2207q_l), production by condensation (C_d), and diffusion of liquid water (\u03bd_v\u2207\u00b2q_l)."
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "B = g \\left[ \\frac{T - T_0}{T_0} + \\epsilon(q_v - q_{v0}) - q_l \\right],",
+    "explanation": "This equation defines buoyancy (B) as a function of gravitational acceleration (g), temperature deviation from a reference (T-T\u2080)/T\u2080, water vapor mixing ratio deviation from a reference (q_v-q_v\u2080) scaled by \u03b5, and the liquid water mixing ratio (q_l)."
+  },
+  {
+    "source": "2103.10093v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{Scal}(p) = \\lim_{r\\to 0} 6(n+2) \\left( \\frac{V''(r) - \\text{Vol}(B(p,r))}{r^2 V^n(r)} \\right)",
+    "explanation": "This formula computes the scalar curvature at a point 'p' by taking the limit as the radius 'r' approaches zero of a scaled difference between the second derivative of the volume of a Euclidean ball and the volume of a geodesic ball, divided by a term involving the radius and the volume of the Euclidean ball."
+  },
+  {
+    "source": "2103.10093v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "T^3 = S^1 \\times S^1 \\times S^1",
+    "explanation": "This equation defines a 3-torus (T^3) as the Cartesian product of three circles (S^1), representing a flat three-dimensional torus."
+  },
+  {
+    "source": "2103.10093v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{Area}(\\Sigma^2 \\cap U) \\le \\text{Area}(\\Sigma') \\quad \\forall \\Sigma' \\text{ s.t. } \\partial \\Sigma' = \\partial (\\Sigma^2 \\cap U)",
+    "explanation": "This inequality states that for a closed minimal surface (Sigma^2), the area of its intersection with an open set 'U' is less than or equal to the area of any other surface (Sigma') that has the same boundary as the intersection of Sigma^2 and U. This is the local area minimization property of a minimal surface."
+  },
+  {
+    "source": "2103.10093v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{Area}(\\Sigma^2) \\le \\text{Area}(\\Sigma_t) \\quad \\forall \\Sigma_t \\text{ s.t. } \\Sigma_0 = \\Sigma",
+    "explanation": "This inequality states that the area of a stable closed minimal surface (Sigma^2) is less than or equal to the area of any surface (Sigma_t) that can be continuously deformed from Sigma^2 (where Sigma_0 is Sigma^2 itself). This is the global area minimization property of a stable minimal surface."
+  },
+  {
+    "source": "2104.09630v2.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "y_r = \\phi(W_r\\mathbf{x}_r + \\mathbf{b}_r)",
+    "explanation": "This equation defines the output of a fully connected layer in a real-valued neural network. It computes the weighted sum of the input vector 'x_r' with weight matrix 'W_r', adds a bias vector 'b_r', and then applies an activation function 'phi' to the result."
+  },
+  {
+    "source": "2104.09630v2.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "\\mathbf{W} \\otimes \\mathbf{x} = (W_0x_0 - W_1x_1 - W_2x_2 - W_3x_3) + (W_1x_0 + W_0x_1 - W_3x_2 + W_2x_3) \\hat{i} + (W_2x_0 + W_3x_1 + W_0x_2 - W_1x_3) \\hat{j} + (W_3x_0 - W_2x_1 + W_1x_2 + W_0x_3) \\hat{k}.",
+    "explanation": "This equation defines the Hamilton product (quaternion multiplication) of a quaternion weight matrix 'W' and a quaternion input 'x'. It expands the product into its real component and three imaginary components (i, j, k), where W_n and x_n are the respective components of the quaternions."
+  },
+  {
+    "source": "2104.09630v2.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "\\mathbf{y} = \\text{ReLU}(z_0) + \\text{ReLU}(\\mathbf{z}_1)\\hat{i} + \\text{ReLU}(\\mathbf{z}_2)\\hat{j} + \\text{ReLU}(\\mathbf{z}_3)\\hat{k}.",
+    "explanation": "This equation describes the output of a quaternion layer after applying a split activation function. It applies the Rectified Linear Unit (ReLU) activation function independently to each component (real and imaginary) of the quaternion 'z' (which is the result of Wx + b), forming a new quaternion 'y'."
+  },
+  {
+    "source": "2104.09630v2.pdf",
+    "page": 9,
+    "content_type": "formulas",
+    "latex": "W * x = (W_0 * x_0 - W_1 * x_1 - W_2 * x_2 - W_3 * x_3) \\\\ + (W_1 * x_0 + W_0 * x_1 - W_3 * x_2 + W_2 * x_3) \\hat{i} \\\\ + (W_2 * x_0 + W_3 * x_1 + W_0 * x_2 - W_1 * x_3) \\hat{j} \\\\ + (W_3 * x_0 - W_2 * x_1 + W_1 * x_2 + W_0 * x_3) \\hat{k}.",
+    "explanation": "This equation defines the quaternion convolution operation, which replaces standard vector multiplication in neural networks. It computes the product of a quaternion weight W and a quaternion input x, where W and x are represented by their scalar and vector components (W0, W1, W2, W3) and (x0, x1, x2, x3) respectively. The result is a new quaternion with four components, corresponding to the real part and the coefficients of the i, j, and k imaginary units."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\epsilon_i = \\max_{s, a_{-i}, a_{-i}'} |A^{\\pi_i; \\pi_{-i}}_{s, a_{-i}, a_{-i}'}|",
+    "explanation": "This computes the maximum absolute value of the advantage function for agent i, considering all possible states (s) and actions of other agents (a_{-i}, a_{-i}'). It represents a measure of how much agent i can improve its policy given the actions of others."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\Xi(\\pi_i, \\pi_{-i}) = (\\nabla_{\\pi_i} g_i, \\nabla_{\\pi_{-i}} g_{-i})",
+    "explanation": "This defines the simultaneous gradient of the Differentiable Restricted Game (DRG). It's a vector containing the gradient of agent i's expected advantage (g_i) with respect to its own policy (\u03c0_i), and the gradient of the expected advantage of all other agents (g_{-i}) with respect to their combined policies (\u03c0_{-i})."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "H = \\nabla_{\\pi_i, \\pi_{-i}} \\Xi(\\pi_i, \\pi_{-i})",
+    "explanation": "This defines the Hessian matrix (H) of the Differentiable Restricted Game (DRG). It is the second-order partial derivative of the simultaneous gradient (\u039e) with respect to the policies of all agents (\u03c0_i, \u03c0_{-i}). This matrix is used to characterize the stability of fixed points."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\Xi(\\pi_i, \\pi_{-i}) = 0",
+    "explanation": "This equation defines a fixed point in the Differentiable Restricted Game (DRG). It means that the simultaneous gradient of the game is zero, implying that no agent can unilaterally improve its expected advantage by changing its policy."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "H(\\pi_i, \\pi_{-i}) \\leq 0",
+    "explanation": "This condition describes a stable fixed point. It means that the Hessian matrix evaluated at the fixed point is negative semi-definite, indicating that the fixed point is a local maximum or a saddle point where no agent can improve."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "H(\\pi_i, \\pi_{-i}) > 0",
+    "explanation": "This condition describes an unstable fixed point. It means that the Hessian matrix evaluated at the fixed point is positive definite, indicating that the fixed point is a local minimum, from which agents would tend to move away."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "H(\\pi_i, \\pi_{-i}) \\not\\approx 0^2",
+    "explanation": "This condition describes a weak stable fixed point. It means that the Hessian matrix evaluated at the fixed point is not approximately zero squared, implying that it's not a strict minimum, but also not necessarily a stable maximum or saddle point in the traditional sense."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "M(\\hat{\\pi}_i, \\pi_i, \\hat{\\pi}_{-i}, \\pi_{-i}) = \\begin{pmatrix} g_i^{\\hat{\\pi}_i, \\hat{\\pi}_{-i}} & g_i^{\\hat{\\pi}_i, \\pi_{-i}} \\\\ g_i^{\\pi_i, \\hat{\\pi}_{-i}} & g_i^{\\pi_i, \\pi_{-i}} \\end{pmatrix}",
+    "explanation": "This defines the meta-game matrix M for agent i, where agent i has two strategies (its predicted policy \\hat{\\pi}_i and its current policy \\pi_i), and other agents also have two strategies (their predicted policies \\hat{\\pi}_{-i} and their current policies \\pi_{-i}). The entries g_i^{x,y} represent the empirical payoff for agent i when it plays policy x and other agents play policy y."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "g_i^{\\hat{\\pi}_i, \\hat{\\pi}_{-i}} = g_i(\\hat{\\pi}_i, \\hat{\\pi}_{-i})",
+    "explanation": "This defines an empirical payoff entry in the meta-game matrix. It represents the payoff for agent i when it uses its predicted policy (\\hat{\\pi}_i) and all other agents use their predicted policies (\\hat{\\pi}_{-i})."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "g_i^{\\pi_i, \\pi_{-i}} = 0",
+    "explanation": "This states that the empirical payoff for agent i when it uses its current policy (\\pi_i) and all other agents use their current policies (\\pi_{-i}) is zero. This is a normalization or baseline assumption, implying no expected advantage over itself."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\eta_i(\\hat{\\pi}_i, \\hat{\\pi}_{-i}) = \\eta_i(\\pi_i, \\pi_{-i}) + g_i^{\\hat{\\pi}_i, \\hat{\\pi}_{-i}}",
+    "explanation": "This equation relates the meta-game payoff (\\eta_i) to the baseline payoff (\\eta_i(\\pi_i, \\pi_{-i})) and the empirical payoff (g_i^{\\hat{\\pi}_i, \\hat{\\pi}_{-i}}). It suggests that the meta-game payoff can be approximated by adding the empirical payoff to a constant baseline."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "g_i^{\\hat{\\pi}_i, \\pi_{-i}} < g_i^{\\pi_i, \\pi_{-i}}",
+    "explanation": "This condition describes a monotonic improvement for agent i. It means that agent i's payoff is higher when it uses its current policy (\\pi_i) compared to its predicted policy (\\hat{\\pi}_i), given that other agents use their current policies (\\pi_{-i})."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "g_{-i}^{\\hat{\\pi}_i, \\hat{\\pi}_{-i}} < g_{-i}^{\\hat{\\pi}_i, \\pi_{-i}}",
+    "explanation": "This condition describes a monotonic improvement for other agents. It means that the payoff for other agents is higher when they use their predicted policies (\\hat{\\pi}_{-i}) compared to their current policies (\\pi_{-i}), given that agent i uses its predicted policy (\\hat{\\pi}_i)."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\pi_i = \\rho_i \\hat{\\pi}_i + (1 - \\rho_i) \\tilde{\\pi}_i",
+    "explanation": "This equation defines agent i's policy (\u03c0_i) as a linear mixture of a predicted policy (\u03c0\u0302_i) and a current policy (\u03c0\u0303_i), weighted by a coefficient \u03c1_i. It describes how the agent's policy is formed based on these two components."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\pi_i' = \\arg \\max_{\\pi \\in \\Pi_{\\theta_i}} \\eta_i (\\pi, \\tilde{\\pi}_{-i})",
+    "explanation": "This equation computes the best response policy (\u03c0_i') for agent i. It finds the policy \u03c0 within the set of agent i's possible policies (\u03a0_\u03b8_i) that maximizes agent i's payoff (\u03b7_i) given the fixed policies of other agents (\u03c0\u0303_-i)."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "c_i \\stackrel{\\text{def}}{=} \\min\\left(1+\\bar{c}, \\max\\left(1-\\bar{c}, \\frac{\\tilde{\\pi}_i(a_i|s)}{\\pi_i(a_i|s)}\\right)\\right)",
+    "explanation": "This equation defines a truncated importance sampling weight (c_i). It sets a lower and upper bound (1-c\u0304 and 1+c\u0304) on the ratio of the probability of an action (a_i) under the current policy (\u03c0\u0303_i) to its probability under the old policy (\u03c0_i), given a state (s). This is used to control the variance of importance sampling."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\pi_i' = \\arg \\max_{\\pi \\in \\Pi_{\\theta_i}} \\mathbb{E}_{a_{-i} \\sim \\tilde{\\pi}_{-i}}[c_{-i}\\eta_i (\\pi, \\tilde{\\pi}_{-i})]",
+    "explanation": "This equation computes the best response policy (\u03c0_i') for agent i in terms of expectations, using the truncated importance sampling weights (c_-i). It finds the policy \u03c0 that maximizes the expected payoff (\u03b7_i) for agent i, considering the actions of other agents (a_-i) sampled from their current policies (\u03c0\u0303_-i) and weighted by c_-i."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "$(I - \\alpha H_o) \\xi$",
+    "explanation": "This computes the updating gradient for LookAhead methods, where 'I' is the identity matrix, '\u03b1' is the step-size, 'Ho' is the matrix of anti-diagonal blocks of the Hessian of the game, and '\u03be' is a vector representing the current state or gradient."
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "$(I - \\rho \\alpha H_o) \\xi$",
+    "explanation": "This computes the updating gradient for MATRL, where 'I' is the identity matrix, '\u03c1' is a ratio determined by meta-game Nash, '\u03b1' is the step-size, 'Ho' is the matrix of anti-diagonal blocks of the Hessian of the game, and '\u03be' is a vector representing the current state or gradient. The '\u03c1' factor allows for dynamic adjustment of the step-size."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{x} \\in \\mathbb{R}^{H \\times W \\times C}",
+    "explanation": "This defines the input image 'x' as a 3-dimensional tensor (matrix) with dimensions Height (H), Width (W), and Channels (C), where the values are real numbers."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "N = HW/P^2",
+    "explanation": "This calculates the total number of patches (N) by dividing the total number of pixels in the image (Height * Width) by the number of pixels in a single patch (P * P)."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{x}^p \\in \\mathbb{R}^{N \\times (P^2C)}",
+    "explanation": "This defines the patched image 'x^p' as a 2-dimensional tensor with N rows (number of patches) and P^2C columns (flattened pixel values for each patch, including all channels)."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\{\\mathbf{x}_i^p\\}_{i=1}^N",
+    "explanation": "This represents a sequence of N image patches, where each 'x_i^p' is an individual patch."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{z} = [z_1, ..., z_N] \\in \\mathcal{V}^{h \\times w}",
+    "explanation": "This defines the sequence of visual tokens 'z' as a list of N tokens, where each token 'z_i' belongs to a vocabulary 'V' and the overall sequence has dimensions h (height) by w (width) in terms of token grid."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathcal{V} = \\{1, ..., |\\mathcal{V}|\\}",
+    "explanation": "This defines the vocabulary 'V' as a set of discrete token indices, ranging from 1 to the total number of unique tokens in the vocabulary, denoted by |V|."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbb{E}_{\\mathbf{z} \\sim q_\\phi(\\mathbf{z}|\\mathbf{x})} [\\log p_\\psi(\\mathbf{x}|\\mathbf{z})]",
+    "explanation": "This is the reconstruction objective function. It computes the expected value of the logarithm of the probability of reconstructing the original image 'x' given the visual tokens 'z', where the expectation is taken over the distribution of 'z' given 'x' (q_phi(z|x)). This is a common term in variational autoencoders."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\{\\mathbf{x}_i^p\\}_{i=1}^N",
+    "explanation": "This represents a sequence of N image patches, where each 'x_i^p' is an individual patch."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{E} \\in \\mathbb{R}^{(P^2C) \\times D}",
+    "explanation": "This defines the embedding matrix 'E' as a 2-dimensional tensor with dimensions (P^2C) rows (flattened pixel values for a patch) and D columns (embedding dimension), used to project patches into a higher-dimensional space."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{E}_{pos} \\in \\mathbb{R}^{N \\times D}",
+    "explanation": "This defines the position embedding matrix 'E_pos' as a 2-dimensional tensor with N rows (number of patches) and D columns (embedding dimension), used to encode positional information of the patches."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{H}_0 = [\\mathbf{e}_{[S]}, \\mathbf{E}\\mathbf{x}_1^p, ..., \\mathbf{E}\\mathbf{x}_N^p] + \\mathbf{E}_{pos}",
+    "explanation": "This defines the initial input sequence 'H_0' for the Transformer. It's a concatenation of a special start-of-sequence token embedding 'e_[S]', the linearly projected image patches (E * x_i^p), and the position embeddings 'E_pos'."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{H}^l = \\text{Transformer}(\\mathbf{H}^{l-1})",
+    "explanation": "This describes the operation of a single Transformer layer. The output 'H^l' of the current layer 'l' is computed by applying the Transformer block to the output 'H^(l-1)' of the previous layer."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "l = 1, ..., L",
+    "explanation": "This indicates that the Transformer has 'L' layers, and 'l' iterates through each layer from 1 to L."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{H}^L = [\\mathbf{h}_{[S]}^L, \\mathbf{h}_1^L, ..., \\mathbf{h}_N^L]",
+    "explanation": "This defines the final output sequence 'H^L' from the last Transformer layer. It's a concatenation of the output embedding for the special token 'h_[S]^L' and the output embeddings for each of the N image patches 'h_i^L'."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "content_type": "formulas",
+    "latex": "\\mathbf{h}_i^L",
+    "explanation": "This represents the vector of the i-th image patch after it has passed through all 'L' Transformer layers."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\max_{\\mathbf{x} \\in \\mathcal{D}}} \\mathbb{E}_{\\mathcal{M}} \\left[ \\sum_{i \\in \\mathcal{M}} \\log p_{\\text{MIM}}(\\mathbf{z}_i | \\mathbf{x}^{\\mathcal{M}}) \\right]",
+    "explanation": "This formula represents the pre-training objective, which is to maximize the log-likelihood of the correct visual tokens (z_i) given the corrupted image (x^M). It's an expectation over possible masks (M) and a sum over the masked positions (i), applied to images (x) from the training corpus (D)."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\sum_{(\\mathbf{x}_i, \\tilde{\\mathbf{x}}_i) \\in \\mathcal{D}} \\log p(\\mathbf{x}_i | \\tilde{\\mathbf{x}}_i) \\ge \\sum_{(\\mathbf{x}_i, \\tilde{\\mathbf{x}}_i) \\in \\mathcal{D}} \\left( \\mathbb{E}_{\\mathbf{z}_i \\sim q_{\\phi}(\\mathbf{z} | \\mathbf{x}_i)} [\\log p_{\\psi}(\\mathbf{x}_i | \\mathbf{z}_i)] - D_{\\text{KL}}[q_{\\phi}(\\mathbf{z} | \\mathbf{x}_i), p_{\\theta}(\\mathbf{z} | \\tilde{\\mathbf{x}}_i)] \\right)",
+    "explanation": "This formula represents the Evidence Lower Bound (ELBO) for the log-likelihood of the original image (x_i) given its corrupted version (x\u0303_i). It states that the log-likelihood is greater than or equal to a sum over image-corrupted image pairs in the dataset. The right side consists of two terms: the expected log-likelihood of the original image given visual tokens (z_i) sampled from the tokenizer's distribution (q_\u03c6), and the negative Kullback-Leibler divergence between the tokenizer's distribution (q_\u03c6) and a prior distribution (p_\u03b8) that recovers visual tokens from the masked image."
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\sum_{(\\mathbf{x}_i, \\tilde{\\mathbf{x}}_i) \\in \\mathcal{D}} \\left( \\mathbb{E}_{\\mathbf{z}_i \\sim q_{\\phi}(\\mathbf{z} | \\mathbf{x}_i)} [\\log p_{\\psi}(\\mathbf{x}_i | \\mathbf{z}_i)] + \\log p_{\\theta}(\\hat{\\mathbf{z}}_i | \\tilde{\\mathbf{x}}_i) \\right)",
+    "explanation": "This formula is a rewritten version of Equation (2) for a two-stage learning procedure. It represents the sum of two terms over image-corrupted image pairs: the expected log-likelihood of the original image given visual tokens (z_i) sampled from the tokenizer's distribution (q_\u03c6), and the log-likelihood of the most likely visual token (z\u0302_i) given the masked image (x\u0303_i) under the prior distribution (p_\u03b8). The first term corresponds to the 'Visual Token Reconstruction' stage, and the second to the 'Masked Image Modeling' stage."
+  },
+  {
+    "source": "2107.01343v1.pdf",
+    "page": 24,
+    "content_type": "formulas",
+    "latex": "PICP = \\frac{1}{n} \\sum_{t=1}^{n} I_{t}",
+    "explanation": "This formula computes the Prediction Interval Coverage Probability (PICP), which is the average of an indicator function I_t over 'n' test samples. It represents the percentage of actual values that fall within the predicted confidence interval."
+  },
+  {
+    "source": "2107.01343v1.pdf",
+    "page": 24,
+    "content_type": "formulas",
+    "latex": "PIAW = \\frac{1}{n} \\sum_{t=1}^{n} (\\hat{u}_{t, \\text{upper}} - \\hat{u}_{t, \\text{lower}})",
+    "explanation": "This formula computes the Prediction Interval Average Width (PIAW), which is the average width of the prediction intervals over 'n' test samples. It measures the average difference between the upper and lower bounds of the forecast."
+  },
+  {
+    "source": "2107.01343v1.pdf",
+    "page": 24,
+    "content_type": "formulas",
+    "latex": "I_{t}=\\left\\{\\begin{array}{ll}1, & \\text { if } y_{t} \\in[\\hat{u}_{t, \\text {lower}}, \\hat{u}_{t, \\text {upper}}] \\\\0, & \\text { if } y_{t} \\notin[\\hat{u}_{t, \\text {lower}}, \\hat{u}_{t, \\text {upper}}]\\end{array}\\right.",
+    "explanation": "This formula defines an indicator function I_t. It returns 1 if the actual measured value y_t falls within the predicted confidence interval (between the lower bound u_t,lower and the upper bound u_t,upper), and 0 otherwise."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "C = D_{\\phi} (\\mathbf{s})",
+    "explanation": "This equation defines the covariance matrix C as a diagonal matrix D_phi whose diagonal elements are determined by a vector s and a function phi."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\Lambda = \\{(\\mathbf{m}, \\mathbf{s}) \\mid \\mathbf{m} \\in \\mathbb{R}^d, \\mathbf{s} \\in \\mathcal{S}\\}",
+    "explanation": "This defines the set Lambda as a collection of pairs (m, s), where m is a d-dimensional real vector and s belongs to a set S."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "C = D_{\\phi} (\\mathbf{s}) + \\mathbf{L}",
+    "explanation": "This equation defines the covariance matrix C as the sum of a diagonal matrix D_phi (whose diagonal elements are determined by s and phi) and a strictly lower triangular matrix L."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\Lambda = \\{(\\mathbf{m}, \\mathbf{s}, \\mathbf{L}) \\mid \\mathbf{m} \\in \\mathbb{R}^d, \\mathbf{s} \\in \\mathcal{S}, \\text{vec} (\\mathbf{L}) \\in \\mathbb{R}^{d(d+1)/2}\\}",
+    "explanation": "This defines the set Lambda as a collection of triplets (m, s, L), where m is a d-dimensional real vector, s belongs to a set S, and the vectorized form of L is a real vector of dimension d(d+1)/2."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "D_{\\phi} (\\mathbf{s}) \\in \\mathbb{R}^{d \\times d}",
+    "explanation": "This states that D_phi(s) is a d-by-d real matrix."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "D_{\\phi} (\\mathbf{s}) \\triangleq \\text{diag} (\\phi(s_1), \\dots, \\phi(s_d))",
+    "explanation": "This defines the diagonal matrix D_phi(s) as a matrix whose diagonal elements are the result of applying the function phi to each element of the vector s."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\phi(x) \\triangleq \\log (1 + \\exp (x))",
+    "explanation": "This defines the function phi(x) as the softplus function, which is the natural logarithm of (1 plus the exponential of x)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "F (\\lambda) = f (\\lambda) + h (\\lambda)",
+    "explanation": "This equation defines the objective function F(lambda) as the sum of two components: f(lambda) and h(lambda)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "f (\\lambda) \\triangleq \\mathbb{E}_{\\mathbf{z} \\sim q_{\\lambda}} \\ell (\\mathbf{z})",
+    "explanation": "This defines f(lambda) as the expected value of the function l(z) with respect to the distribution q_lambda(z)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\ell (\\mathbf{z}) \\triangleq -\\log p (\\mathbf{z}, \\mathbf{x})",
+    "explanation": "This defines l(z) as the negative logarithm of the joint probability p(z, x)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "h (\\lambda) \\triangleq -\\mathbb{H} (q_{\\lambda})",
+    "explanation": "This defines h(lambda) as the negative entropy of the distribution q_lambda."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "F (\\lambda) = \\mathbb{E}_{\\mathbf{u} \\sim \\phi} f (\\lambda; \\mathbf{u}) + h (\\lambda)",
+    "explanation": "This equation defines F(lambda) as the expected value of f(lambda; u) with respect to the distribution phi(u), plus h(lambda)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "= \\mathbb{E}_{\\mathbf{u} \\sim \\phi} \\ell (\\mathcal{T}_{\\lambda} (\\mathbf{u})) + h (\\lambda)",
+    "explanation": "This equation re-expresses F(lambda) as the expected value of l(T_lambda(u)) with respect to the distribution phi(u), plus h(lambda)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "f (\\lambda; \\mathbf{u}) \\triangleq \\ell (\\mathcal{T}_{\\lambda} (\\mathbf{u}))",
+    "explanation": "This defines f(lambda; u) as the function l applied to the output of the transformation T_lambda(u)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\nabla_{\\lambda} \\ell (\\mathcal{T}_{\\lambda} (\\mathbf{u})) = \\frac{\\partial \\mathcal{T}_{\\lambda} (\\mathbf{u})}{\\partial \\lambda} \\nabla_{\\ell} \\ell (\\mathcal{T}_{\\lambda} (\\mathbf{u})) = \\frac{\\partial \\mathcal{T}_{\\lambda} (\\mathbf{u})}{\\partial \\lambda} g (\\lambda; \\mathbf{u})",
+    "explanation": "This equation shows two equivalent ways to compute the gradient of l(T_lambda(u)) with respect to lambda: using the chain rule with the gradient of l with respect to T_lambda(u), or by multiplying the partial derivative of T_lambda(u) with respect to lambda by g(lambda; u)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "g (\\lambda; \\mathbf{u}) \\triangleq (\\nabla_{\\ell} \\circ \\mathcal{T}_{\\lambda}) (\\mathbf{u})",
+    "explanation": "This defines g(lambda; u) as the composition of the gradient of l with the transformation T_lambda, applied to u."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\|\\nabla_{\\lambda} f (\\lambda; \\mathbf{u}) - \\nabla_{\\lambda} f (\\lambda'; \\mathbf{u})\\| \\leq L\\|\\lambda - \\lambda'\\|",
+    "explanation": "This inequality states that the norm of the difference between the gradients of f(lambda; u) and f(lambda'; u) with respect to lambda is bounded by a constant L times the norm of the difference between lambda and lambda'."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\ell (z) = (1/2) z^T Az",
+    "explanation": "This computes the value of the log-likelihood function (or a similar energy function) for a given vector 'z', where 'A' is a matrix. It represents a quadratic form."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\phi (x) = \\text{softplus} (x)",
+    "explanation": "This defines the diagonal conditioner function 'phi' as the softplus function of 'x'. The softplus function is a smooth approximation of the rectifier function."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "L_s \\approx 0.26034 (\\max_{i=1,...,d} A_{ii})",
+    "explanation": "This provides an approximate value for the smoothness constant 'Ls', which is proportional to the maximum diagonal element of matrix 'A'."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "\\lambda_{t+1} = \\lambda_t - \\gamma_t (\\widehat{\\nabla f} (\\lambda_t) + \\nabla h (\\lambda_t)), \\quad \\text{where} \\quad \\widehat{\\nabla f} (\\lambda_t) = \\frac{1}{M} \\sum_{m=1}^{M} \\nabla_{\\lambda} \\ell (\\mathcal{T}_{\\lambda} (u_m))",
+    "explanation": "This equation describes the update rule for the parameter \\(\\lambda\\) at iteration \\(t+1\\) in Black-Box Variational Inference (BBVI) using Stochastic Gradient Descent (SGD). It states that the new parameter \\(\\lambda_{t+1}\\) is obtained by subtracting a step scaled by \\(\\gamma_t\\) from the current parameter \\(\\lambda_t\\). The step consists of two parts: \\(\\widehat{\\nabla f}(\\lambda_t)\\), which is an M-sample reparameterization gradient estimator for the function \\(f\\), and \\(\\nabla h(\\lambda_t)\\), which is the gradient of the function \\(h\\). The gradient estimator \\(\\widehat{\\nabla f}(\\lambda_t)\\) is computed as the average of \\(M\\) individual gradients of the log-likelihood \\(\\ell\\) with respect to \\(\\lambda\\), where each gradient is evaluated at a reparameterized sample \\(\\mathcal{T}_{\\lambda}(u_m)\\)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "\\frac{\\mu}{2} \\|\\mathbf{z} - \\mathbf{z}_{\\text{like}}\\|^2 \\leq \\ell_{\\text{like}} (\\mathbf{z}) - \\ell_{\\text{like}}^*",
+    "explanation": "This inequality describes a \\(\\mu\\)-quadratic growth condition for the negative log-likelihood function \\(\\ell_{\\text{like}}(\\mathbf{z})\\). It states that the difference between the negative log-likelihood at a point \\(\\mathbf{z}\\) and its minimum value \\(\\ell_{\\text{like}}^*\\) is bounded below by a quadratic function of the distance between \\(\\mathbf{z}\\) and its projection \\(\\mathbf{z}_{\\text{like}}\\) onto the set of minimizers of \\(\\ell_{\\text{like}}\\) (where \\(\\mu\\) is a positive constant)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "T \\geq \\mathcal{O}\\left(\\frac{(F(\\lambda_0) - F^*)^2 L_F L_C^2(d, k_{\\varphi})}{\\mu M \\epsilon^4}\\right)",
+    "explanation": "This inequality provides a lower bound on the number of iterations \\(T\\) required to find an \\(\\epsilon\\)-stationary point for the ELBO (Evidence Lower Bound) function \\(F\\). It indicates that \\(T\\) is proportional to a term that depends on the initial gap between the ELBO at \\(\\lambda_0\\) and its optimal value \\(F^*\\), the smoothness constants \\(L_F\\) and \\(L_C\\), the dimensionality \\(d\\), a parameter \\(k_{\\varphi}\\), the quadratic growth constant \\(\\mu\\), the number of samples \\(M\\), and the desired accuracy \\(\\epsilon\\)."
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 7,
+    "content_type": "formulas",
+    "latex": "\\lambda_{t+1} = \\text{prox}_{\\gamma_t, h} (\\lambda_t - \\gamma_t \\widehat{\\nabla f} (\\lambda_t)) = \\underset{\\lambda \\in \\Lambda}{\\arg \\min} \\left[\\langle \\widehat{\\nabla f} (\\lambda_t), \\lambda \\rangle + h (\\lambda) + \\frac{1}{2\\gamma_t} \\|\\lambda - \\lambda_t\\|^2\\right]",
+    "explanation": "This equation defines the update rule for \\(\\lambda_{t+1}\\) in Proximal SGD for a composite objective function \\(F = f + h\\). It states that \\(\\lambda_{t+1}\\) is the result of applying the proximal operator \\(\\text{prox}_{\\gamma_t, h}\\) to the term \\(\\lambda_t - \\gamma_t \\widehat{\\nabla f}(\\lambda_t)\\). The proximal operator is defined as the argument that minimizes a sum of three terms: the inner product of the estimated gradient \\(\\widehat{\\nabla f}(\\lambda_t)\\) with \\(\\lambda\\), the function \\(h(\\lambda)\\), and a quadratic penalty term \\(\\frac{1}{2\\gamma_t} \\|\\lambda - \\lambda_t\\|^2\\) that encourages \\(\\lambda\\) to stay close to \\(\\lambda_t\\)."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "L^{\\text{MSE}}(\\mathbf{x},\\mathbf{y}) = \\sum_{j=1}^K \\left(y_j - \\frac{\\alpha_j}{S}\\right)^2 + \\frac{\\alpha_j(S-\\alpha_j)}{S^2(S+1)} = 1 - \\frac{2\\alpha_{gt}}{S} + \\frac{\\sum_k \\alpha_k^2}{S^2} + \\frac{2 \\sum_i \\sum_j \\alpha_i \\alpha_j}{S^2(S+1)}",
+    "explanation": "This equation defines the Mean Squared Error (MSE) loss function for an evidential model. It calculates the discrepancy between the true labels and the predicted Dirichlet parameters, incorporating a variance term related to the uncertainty of the predictions."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "= 2 - \\frac{2\\alpha_{gt}}{S} - \\frac{2 \\sum_i \\sum_j \\alpha_i \\alpha_j}{S(S+1)}",
+    "explanation": "This is a simplified form of the MSE loss function, derived from the previous equation. It expresses the loss in terms of the ground truth Dirichlet parameter and the sum of products of all Dirichlet parameters."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial^2 \\alpha_{gt}}{\\partial \\alpha_{gt}^2} = \\frac{1}{S} - \\frac{\\alpha_{gt}}{S^2}",
+    "explanation": "This calculates the second partial derivative of the Dirichlet parameter for the ground truth class with respect to itself, representing a component of the gradient of the loss."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial^2 \\alpha_{gt}}{\\partial \\alpha_{\\neq gt}^2} = -\\frac{\\alpha_{gt}}{S^2}",
+    "explanation": "This calculates the second partial derivative of the Dirichlet parameter for the ground truth class with respect to a non-ground truth Dirichlet parameter, representing another component of the gradient of the loss."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial^2 \\alpha_{gt}}{\\partial \\alpha_k^2} = \\frac{y_k}{S} - \\frac{\\alpha_{gt}}{S^2}",
+    "explanation": "This calculates the second partial derivative of the Dirichlet parameter for the ground truth class with respect to an arbitrary Dirichlet parameter alpha_k, which is a general form for the previous two gradients."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\sum_i \\sum_j \\alpha_i \\alpha_j / (S(S+1))}{\\partial \\alpha_k} = \\frac{(S-\\alpha_k)}{S(S+1)} - \\frac{(2S+1)\\sum_i \\sum_j \\alpha_i \\alpha_j}{(S^2+S)^2}",
+    "explanation": "This computes the partial derivative of the variance term (sum of products of Dirichlet parameters divided by S(S+1)) with respect to a specific Dirichlet parameter alpha_k. This term is part of the gradient of the loss function."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial L^{\\text{MSE}}(\\mathbf{x},\\mathbf{y})}{\\partial o_k} = \\frac{\\partial L^{\\text{MSE}}(\\mathbf{x},\\mathbf{y})}{\\partial e_k} \\frac{\\partial e_k}{\\partial o_k} = \\left[ -\\frac{2\\alpha_{gt}}{S^2} - 2\\frac{\\sum_i \\sum_j \\alpha_i \\alpha_j}{S(S+1)} \\frac{\\partial e_k}{\\partial \\alpha_k} - 2\\frac{2(S-\\alpha_k)}{S(S+1)} + \\frac{2(2S+1)\\sum_i \\sum_j \\alpha_i \\alpha_j}{(S^2+S)^2} \\right] \\times \\frac{\\partial e_k}{\\partial o_k}",
+    "explanation": "This equation represents the gradient of the MSE loss with respect to the neural network output (logit) o_k, computed using the chain rule. It breaks down the gradient into the derivative of the loss with respect to the evidence e_k and the derivative of the evidence with respect to the logit o_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "e_k = \\text{ReLU}(o_k) = \\max(0, o_k) \\implies \\frac{\\partial e_k}{\\partial o_k} = \\begin{cases} 1 & \\text{if } o_k > 0 \\\\ 0 & \\text{otherwise} \\end{cases}",
+    "explanation": "This defines the ReLU (Rectified Linear Unit) activation function for transforming logits (o_k) into evidence (e_k) and provides its derivative with respect to o_k. The derivative is 1 if o_k is positive and 0 otherwise."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "o_k \\le 0 \\forall k \\implies \\frac{\\partial e_k}{\\partial o_k} = 0 \\implies \\frac{\\partial L^{\\text{MSE}}(\\mathbf{x},\\mathbf{y})}{\\partial o_k} = 0",
+    "explanation": "This statement indicates that if all logits (o_k) are less than or equal to zero (for a zero-evidence sample using ReLU), then the derivative of the evidence with respect to the logit is zero, which in turn makes the gradient of the MSE loss with respect to the logit also zero."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "e_k = \\log(\\exp(o_k) + 1) \\implies \\frac{\\partial e_k}{\\partial o_k} = \\text{Sigmoid}(o_k)",
+    "explanation": "This defines the SoftPlus activation function for transforming logits (o_k) into evidence (e_k) and provides its derivative with respect to o_k, which is the Sigmoid function of o_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "e_k = \\exp(o_k) \\implies \\frac{\\partial e_k}{\\partial o_k} = \\exp(o_k) = \\alpha_k - 1",
+    "explanation": "This defines the exponential activation function for transforming logits (o_k) into evidence (e_k) and provides its derivative with respect to o_k. It also relates the evidence to the Dirichlet parameter alpha_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial L^{\\text{MSE}}(\\mathbf{x},\\mathbf{y})}{\\partial o_k} = 0",
+    "explanation": "This equation states that for zero-evidence samples, the gradient of the MSE loss with respect to the neural network output (logit) o_k is zero. This implies that the model will not update its parameters based on such samples."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\mathcal{L}^{\\text{Log}}(\\mathbf{x}, \\mathbf{y}) = \\sum_{k=1}^{K} y_k (\\log(S) - \\log(\\alpha_k)) = \\log S - \\sum_{k=1}^{K} y_k \\log \\alpha_k",
+    "explanation": "This equation defines the Type II Maximum Likelihood loss, denoted as L^Log, for an input x and its one-hot ground truth label y. It is calculated as the sum over K classes of the product of the ground truth label y_k and the difference between the logarithm of the total evidence S and the logarithm of the evidence for class k (alpha_k). This sum can also be expressed as the logarithm of S minus the sum of the product of y_k and the logarithm of alpha_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\text{grad}_k = \\frac{\\partial \\mathcal{L}^{\\text{Log}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = \\frac{1}{S} \\frac{\\partial S}{\\partial o_k} - y_k \\frac{1}{\\alpha_k} \\frac{\\partial \\alpha_k}{\\partial o_k} = \\left(\\frac{1}{S} - \\frac{y_k}{\\alpha_k}\\right) \\frac{\\partial e_k}{\\partial o_k}",
+    "explanation": "This equation calculates the gradient of the Type II Maximum Likelihood loss with respect to the logit o_k for class k. It is derived using the chain rule, involving the partial derivatives of the total evidence S and the class evidence alpha_k with respect to o_k. The final form expresses the gradient as a product of a term involving S, y_k, and alpha_k, and the partial derivative of the evidence e_k with respect to o_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial e_k}{\\partial o_k} = 0 \\implies \\frac{\\partial \\mathcal{L}^{\\text{Log}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = 0 \\quad \\forall k \\in [1, K]",
+    "explanation": "This statement indicates that if the partial derivative of the evidence e_k with respect to the logit o_k is zero (which happens when ReLU is used and o_k <= 0), then the gradient of the Type II Maximum Likelihood loss with respect to o_k is also zero for all classes k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\text{grad}_k = \\frac{\\partial \\mathcal{L}^{\\text{Log}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = \\left(\\frac{1}{S} - \\frac{y_k}{\\alpha_k}\\right) \\text{Sigmoid}(o_k)",
+    "explanation": "This equation calculates the gradient of the Type II Maximum Likelihood loss with respect to the logit o_k when SoftPlus is used to transform logits to evidence. It is expressed as the product of a term involving S, y_k, and alpha_k, and the Sigmoid function of o_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\text{grad}_k = \\frac{\\partial \\mathcal{L}^{\\text{Log}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = \\left(\\frac{1}{S} - \\frac{y_k}{\\alpha_k}\\right) e_k = \\left(\\frac{1}{S} - \\frac{y_k}{\\alpha_k}\\right) (\\alpha_k - 1)",
+    "explanation": "This equation calculates the gradient of the Type II Maximum Likelihood loss with respect to the logit o_k when the exponential function (exp) is used to transform logits to evidence. It is expressed as the product of a term involving S, y_k, and alpha_k, and the evidence e_k, which is equivalent to (alpha_k - 1)."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\mathcal{L}^{\\text{CE}}(\\mathbf{x}, \\mathbf{y}) = \\sum_{j=1}^{K} y_j (\\Psi(S) - \\Psi(\\alpha_j)) = \\Psi(S) - \\Psi(\\alpha_{gt})",
+    "explanation": "This equation defines the cross-entropy loss, denoted as L^CE, for an input x and its one-hot ground truth label y. It is calculated as the sum over K classes of the product of the ground truth label y_j and the difference between the Digamma function of the total evidence S and the Digamma function of the evidence for class j (alpha_j). This sum simplifies to the difference between the Digamma function of S and the Digamma function of alpha_gt, where alpha_gt is the Dirichlet parameter for the ground truth class."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "content_type": "formulas",
+    "latex": "\\Psi(z) = \\frac{d}{dz} \\log \\Gamma(z) = \\frac{d}{dz} \\left(-\\gamma z - \\log z + \\sum_{n=1}^{\\infty} \\left(\\frac{z}{n} - \\log\\left(1 + \\frac{z}{n}\\right)\\right)\\right) = -\\gamma - \\frac{1}{z} + z \\sum_{n=1}^{\\infty} \\frac{1}{n(n+z)}",
+    "explanation": "This equation defines the Digamma function, Psi(z), which is the first derivative of the natural logarithm of the Gamma function. It provides two equivalent series representations for computing the Digamma function for z >= 1, involving the Euler-Mascheroni constant gamma."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\Gamma(z) = \\frac{e^{-\\gamma z}}{z} \\prod_{n=1}^{\\infty} \\left(1 + \\frac{z}{n}\\right)^{-1} e^{z/n}",
+    "explanation": "This is Weierstrass's definition of the Gamma function, which is a generalization of the factorial function to complex numbers. It computes the value of the Gamma function for a given complex number z, where \u03b3 is the Euler-Mascheroni constant."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\mathcal{L}^{\\text{CE}}(\\mathbf{x}, \\mathbf{y}) = \\Psi(S) - \\Psi(\\alpha_{gt}) = \\frac{1}{\\alpha_{gt}} + S \\sum_{n=1}^{\\infty} \\frac{1}{n(n+S)} - \\alpha_{gt} \\sum_{n=1}^{\\infty} \\frac{1}{n(n+\\alpha_{gt})}",
+    "explanation": "This equation defines the cross-entropy loss function, denoted as L^CE, in terms of the digamma function \u03a8. It computes the loss based on the sum of Dirichlet parameters S and the ground truth Dirichlet parameter \u03b1_gt, using infinite series expansions."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\frac{\\partial \\Psi(z)}{\\partial z} = \\frac{\\partial}{\\partial z} \\left(-\\gamma - \\frac{1}{z} + \\sum_{n=1}^{\\infty} \\left(\\frac{1}{n} - \\frac{1}{n+z}\\right)\\right) = \\frac{1}{z^2} + \\sum_{n=1}^{\\infty} \\frac{1}{(n+z)^2}",
+    "explanation": "This equation provides the derivative of the digamma function \u03a8(z) with respect to z. It shows how the digamma function changes as z varies, expressed as a sum of inverse squares."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\frac{1}{z^2} < \\frac{\\partial \\Psi(z)}{\\partial z} < \\frac{1}{z^2} + \\frac{\\pi^2}{6}, \\quad z \\ge 1",
+    "explanation": "This inequality provides bounds for the derivative of the digamma function for z greater than or equal to 1. It indicates that the derivative is always positive and lies between 1/z^2 and 1/z^2 + \u03c0^2/6."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\text{grad}_k = \\frac{\\partial \\mathcal{L}^{\\text{CE}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = \\frac{\\partial}{\\partial \\alpha_k} (\\Psi(S) - \\Psi(\\alpha_{gt})) \\frac{\\partial \\alpha_k}{\\partial o_k} = \\left(\\frac{1}{S^2} + \\sum_{i=1}^{\\infty} \\frac{1}{(n+S)^2} - \\frac{y_k}{\\alpha_{gt}^2} - \\sum_{i=1}^{\\infty} \\frac{y_k}{(n+\\alpha_{gt})^2}\\right) \\frac{\\partial e_k}{\\partial o_k}",
+    "explanation": "This equation computes the gradient of the cross-entropy loss with respect to the logit o_k. It shows how the loss changes with respect to the logit, incorporating the derivative of the digamma function and the derivative of the evidence e_k with respect to o_k."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "o_k \\le 0 \\forall k \\implies \\frac{\\partial e_k}{\\partial o_k} = 0 \\implies \\frac{\\partial \\mathcal{L}^{\\text{CE}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = 0 \\forall k \\in [1, K]",
+    "explanation": "This conditional statement describes a scenario where if all logits o_k are less than or equal to zero, and ReLU is used for evidence transformation, then the derivative of evidence with respect to logits is zero, which in turn makes the gradient of the loss with respect to logits zero for all classes."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\text{grad}_k = \\frac{\\partial \\mathcal{L}^{\\text{CE}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = \\left(\\frac{1}{S^2} + \\sum_{i=1}^{\\infty} \\frac{1}{(n+S)^2} - \\frac{y_k}{\\alpha_{gt}^2} - \\sum_{i=1}^{\\infty} \\frac{y_k}{(n+\\alpha_{gt})^2}\\right) \\text{Sigmoid}(o_k)",
+    "explanation": "This equation computes the gradient of the cross-entropy loss with respect to the logit o_k when SoftPlus is used to transform logits to evidence. It's similar to the previous gradient equation but incorporates the Sigmoid function of o_k, which is the derivative of SoftPlus."
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "content_type": "formulas",
+    "latex": "\\text{grad}_k = \\frac{\\partial \\mathcal{L}^{\\text{CE}}(\\mathbf{x}, \\mathbf{y})}{\\partial o_k} = \\left(\\frac{1}{S^2} + \\sum_{i=1}^{\\infty} \\frac{1}{(n+S)^2} - \\frac{y_k}{\\alpha_{gt}^2} - \\sum_{i=1}^{\\infty} \\frac{y_k}{(n+\\alpha_{gt})^2}\\right) (\\alpha_k - 1)",
+    "explanation": "This equation computes the gradient of the cross-entropy loss with respect to the logit o_k when the exponential function (exp) is used to transform logits to evidence. It's similar to the previous gradient equations but incorporates the term (\u03b1_k - 1), which is related to the derivative of the exponential transformation."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\Delta_{F_0} := F_0(\\mathbf{x}^{(0)}) - \\inf_{\\mathbf{x}} F_0(\\mathbf{x}), \\quad [\\bar{\\mathbf{A}}; \\mathbf{A}] := \\begin{bmatrix} \\bar{\\mathbf{A}} \\\\ \\mathbf{A} \\end{bmatrix} \\quad \\text{and} \\quad \\kappa([\\bar{\\mathbf{A}}; \\mathbf{A}]) := \\sqrt{\\frac{\\lambda_{\\max}([\\bar{\\mathbf{A}}; \\mathbf{A}][\\bar{\\mathbf{A}}; \\mathbf{A}]^T)}{\\lambda_{\\min}([\\bar{\\mathbf{A}}; \\mathbf{A}][\\bar{\\mathbf{A}}; \\mathbf{A}]^T)}}",
+    "explanation": "This equation defines three quantities: first, the initial gap in the objective function, which is the difference between the objective function value at an initial point and its infimum; second, a stacked matrix formed by concatenating two matrices, A-bar and A; and third, the condition number of this stacked matrix, calculated as the square root of the ratio of its maximum eigenvalue to its minimum eigenvalue."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\min_{\\mathbf{x} \\in \\mathbb{R}^d, \\mathbf{y} \\in \\mathbb{R}^n} F(\\mathbf{x}, \\mathbf{y}) := f_0(\\mathbf{x}) + \\bar{g}(\\mathbf{y}), \\quad \\text{s.t.} \\quad \\mathbf{A}\\mathbf{x} + \\mathbf{b} = 0, \\quad \\mathbf{y} = \\bar{\\mathbf{A}}\\mathbf{x} + \\bar{\\mathbf{b}}.",
+    "explanation": "This is an optimization problem (Splitting Problem, SP) that seeks to minimize the function F(x, y), which is defined as the sum of f0(x) and g-bar(y), subject to two affine constraints: Ax + b = 0 and y = A-bar x + b-bar."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathbf{x}^{(t)} \\in \\operatorname{span} \\left( \\left\\{ \\bar{\\mathbf{A}}^T \\mathbf{b}, \\bar{\\mathbf{A}}^T \\bar{\\mathbf{b}} \\right\\} \\cup \\bigcup_{s=0}^{t-1} \\left\\{ \\mathbf{x}^{(s)}, \\nabla f_0(\\mathbf{x}^{(s)}), \\mathbf{A}^T \\mathbf{A}\\mathbf{x}^{(s)}, \\bar{\\mathbf{A}}^T \\bar{\\mathbf{A}}\\mathbf{x}^{(s)}, \\bar{\\mathbf{A}}^T \\mathbf{y}^{(s)} \\right\\} \\right)",
+    "explanation": "This equation states that the iterate x at time t (x^(t)) belongs to the linear span of a set of vectors. This set includes two initial vectors (A-bar^T b and A-bar^T b-bar) and a union of vectors from previous iterations (s=0 to t-1), which are the previous x iterates, their gradients of f0, and several matrix-vector products involving A, A-bar, and previous x and y iterates."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\mathbf{y}^{(t)} \\in \\operatorname{span} \\left( \\left\\{ \\xi^{(t)}, \\zeta^{(t)} \\right\\} \\right)",
+    "explanation": "This equation indicates that the iterate y at time t (y^(t)) belongs to the linear span of two vectors, xi^(t) and zeta^(t)."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\xi^{(t)} \\in \\operatorname{span} \\left( \\left\\{ \\bar{\\mathbf{b}} \\right\\} \\cup \\bigcup_{s=0}^{t-1} \\left\\{ \\mathbf{y}^{(s)}, \\bar{\\mathbf{A}}\\bar{\\mathbf{A}}^T \\mathbf{y}^{(s)}, \\bar{\\mathbf{A}}\\mathbf{x}^{(s)} \\right\\} \\right)",
+    "explanation": "This equation specifies that the vector xi at time t (xi^(t)) belongs to the linear span of a set of vectors. This set includes the vector b-bar and a union of vectors from previous iterations (s=0 to t-1), which are the previous y iterates, and several matrix-vector products involving A-bar and previous y and x iterates."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\zeta^{(t)} \\in \\left\\{ \\operatorname{prox}_{\\eta \\bar{g}} (\\xi^{(t)}) \\mid \\eta > 0 \\right\\}",
+    "explanation": "This equation states that the vector zeta at time t (zeta^(t)) is the result of applying the proximal operator of the function eta * g-bar to the vector xi^(t), for any positive value of eta."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "content_type": "formulas",
+    "latex": "\\Delta_F := F(\\mathbf{x}^{(0)}, \\mathbf{y}^{(0)}) - \\inf_{\\mathbf{x}, \\mathbf{y}} F(\\mathbf{x}, \\mathbf{y}) < \\infty",
+    "explanation": "This equation defines the initial gap in the objective function (Delta_F) as the difference between the objective function value at an initial point (x^(0), y^(0)) and its infimum, and states that this gap must be finite."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "J_p := \\begin{bmatrix} -1 & 1 & & \\\\ & -1 & 1 & \\\\ & & \\ddots & \\\\ & & -1 & 1 \\end{bmatrix} \\in \\mathbb{R}^{(p-1) \\times p}.",
+    "explanation": "This defines a (p-1) x p matrix J_p, which is a bidiagonal matrix with -1 on the main diagonal and 1 on the superdiagonal. This matrix is used to represent differences between consecutive elements of a vector."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "f'(x; v) = \\lim_{s \\downarrow 0} \\frac{f(x + sv) - f(x)}{s}",
+    "explanation": "This is the definition of the directional derivative of a function f at point x in the direction v. It computes the rate of change of f as x moves infinitesimally in the direction of v."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\max \\left\\{ \\text{dist} (0, \\nabla f_0(x^*) + A^\\top \\gamma + \\partial g(x^*)), \\|Ax^* + b\\| \\right\\} \\le \\epsilon,",
+    "explanation": "This equation defines an epsilon-stationary point x* for problem (P). It states that the maximum of two quantities must be less than or equal to epsilon: the distance from zero to the sum of the gradient of f_0, A transpose times gamma, and the subgradient of g at x*; and the norm of Ax* + b."
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 6,
+    "content_type": "formulas",
+    "latex": "\\max \\left\\{ \\text{dist}(0, \\partial \\bar{g}(y^*) - z_1), \\|\\nabla f_0(x^*) + A^\\top z_1 + \\bar{A}^\\top z_2\\|, \\|y^* - \\bar{A}x^* - \\bar{b}\\|, \\|Ax^* + b\\| \\right\\} \\le \\epsilon.",
+    "explanation": "This equation defines an epsilon-stationary point (x*, y*) for problem (SP). It states that the maximum of four quantities must be less than or equal to epsilon: the distance from zero to the difference between the subgradient of g-bar at y* and z_1; the norm of the sum of the gradient of f_0 at x*, A transpose times z_1, and A-bar transpose times z_2; the norm of y* minus A-bar x* minus b-bar; and the norm of Ax* + b."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\text{GeneOH} = \\{ \\mathcal{J}, \\mathcal{S}, \\mathcal{T} \\}",
+    "explanation": "This equation defines the GeneOH representation as a set containing three components: \\(\\mathcal{J}\\) (joint information), \\(\\mathcal{S}\\) (spatial information), and \\(\\mathcal{T}\\) (temporal information)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\tilde{x}^{t-1} \\sim \\text{denoise}(\\tilde{x}^t, t)",
+    "explanation": "This line describes a step in the denoising process where a less noisy version of the data, \\(\\tilde{x}^{t-1}\\), is estimated from the current noisy data \\(\\tilde{x}^t\\) at time step \\(t\\) using a denoising model."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\tilde{x}^0",
+    "explanation": "This represents the initial denoised output, typically the result after all denoising steps have been applied."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "\\tilde{x} \\leftarrow \\text{Diffuse}(\\hat{x}, t_{\\text{diff}})",
+    "explanation": "This equation describes the process of diffusing the input noisy point \\(\\hat{x}\\) for \\(t_{\\text{diff}}\\) steps, resulting in a diffused sample \\(\\tilde{x}\\)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 5,
+    "content_type": "formulas",
+    "latex": "x \\leftarrow \\text{DENOISE}(\\tilde{x}, t_{\\text{diff}})",
+    "explanation": "This equation represents the final denoising step, where the diffused sample \\(\\tilde{x}\\) is processed by the DENOISE function for \\(t_{\\text{diff}}\\) steps to produce the final denoised data \\(x\\)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "I = \\{(H_k, O_k)\\}_{k=1}^K \\in \\mathcal{M}}",
+    "explanation": "This defines an interaction sequence 'I' as a set of pairs (Hk, Ok) indexed from k=1 to K, where Hk represents hand keypoints and Ok represents object keypoints at frame k. This sequence 'I' is an element of the manifold M, which contains all interaction sequences."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "I'[1] = I[1]",
+    "explanation": "This states that the first frame of a natural trajectory I' is identical to the first frame of the original trajectory I, assuming the first frame of I is free of spatial noise."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "I \\in \\mathcal{M}_{\\mathcal{J}} \\text{ if and only if } f_{I \\to \\mathcal{J}}(I) \\in \\mathcal{R}_{\\mathcal{J}}",
+    "explanation": "This describes a condition for an interaction 'I' to belong to the manifold M_J (representing the denoised trajectory J). It states that 'I' is in M_J if and only if the function f_I->J, which transforms 'I' into a canonicalized hand trajectory, results in a trajectory that is part of the set of all natural canonicalized hand trajectories R_J."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "I \\in \\mathcal{M}_{\\mathcal{S}} \\text{ if and only if } f_{I \\to \\mathcal{S}}(I) \\in \\mathcal{R}_{\\mathcal{S}}",
+    "explanation": "This describes a condition for an interaction 'I' to belong to the manifold M_S (representing the hand-object spatial relations S). It states that 'I' is in M_S if and only if the function f_I->S, which transforms 'I' into hand-object spatial relations, results in relations that are part of the set of all natural hand-object spatial relations R_S."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "I \\in \\mathcal{M}_{\\mathcal{T}} \\text{ if and only if } f_{I \\to \\mathcal{T}}(I) \\in \\mathcal{R}_{\\mathcal{T}} \\text{ and the first frame } I[1] \\text{ is free of spatial noise}",
+    "explanation": "This describes a condition for an interaction 'I' to belong to the manifold M_T (representing the hand-object temporal relations T). It states that 'I' is in M_T if and only if two conditions are met: first, the function f_I->T, which transforms 'I' into hand-object temporal relations, results in relations that are part of the set of all natural hand-object temporal relations R_T; and second, the first frame of 'I' (I[1]) is free of spatial noise."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "f_{\\mathcal{S} \\to \\mathcal{J}}: \\mathcal{R}_{\\mathcal{S}} \\to \\mathcal{R}_{\\mathcal{J}}",
+    "explanation": "This defines a function f_S->J that maps from the set of natural hand-object spatial relations (R_S) to the set of natural canonicalized hand trajectories (R_J)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "f_{\\mathcal{T} \\to \\mathcal{S}}: (\\mathcal{R}_{\\mathcal{T}}, I_{\\mathcal{S}}[1]) \\to \\mathcal{R}_{\\mathcal{S}}",
+    "explanation": "This defines a function f_T->S that maps from a pair consisting of the set of natural hand-object temporal relations (R_T) and the first frame of the two-stages-denoised trajectory (I_S[1]) to the set of natural hand-object spatial relations (R_S)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\text{GeneOH}(I) = \\{\\mathcal{J}, \\mathcal{S}, \\mathcal{T}\\}",
+    "explanation": "This defines the GeneOH representation of an interaction 'I' as a set containing the canonicalized hand trajectory J, the hand-object spatial relations S, and the hand-object temporal relations T."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\mathcal{J} = f_{\\mathcal{S} \\to \\mathcal{J}}(\\mathcal{S})",
+    "explanation": "This states that the canonicalized hand trajectory J can be computed by applying the function f_S->J to the hand-object spatial relations S."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\mathcal{S} = f_{\\mathcal{T} \\to \\mathcal{S}}(\\mathcal{T}, I[1])",
+    "explanation": "This states that the hand-object spatial relations S can be computed by applying the function f_T->S to the hand-object temporal relations T and the first frame of the interaction I."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\mathcal{J}_k = \\{(h_k - t_k)R_k^T | h_k \\in \\mathcal{J}_k\\}",
+    "explanation": "This defines the canonicalized hand keypoints at frame k (J_k) as a set of transformed hand keypoints. For each hand keypoint h_k in J_k, it is transformed by subtracting t_k (likely a translation vector) and then multiplying by the transpose of a rotation matrix R_k."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "(h_k - t_k)R_k^T = (h_k - o_k)R_k^T + (o_k - t_k)R_k^T",
+    "explanation": "This equation shows a decomposition of the transformed hand keypoint (h_k - t_k)R_k^T. It expresses it as the sum of two terms: the transformed relative position of the hand keypoint to the object keypoint (h_k - o_k)R_k^T, and the transformed relative position of the object keypoint to the translation vector (o_k - t_k)R_k^T."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "f_{\\mathcal{S} \\to \\mathcal{J}}: \\mathcal{S} \\to \\mathcal{R}_{\\mathcal{J}}",
+    "explanation": "This defines a function f_S->J that transforms hand-object spatial relations S into the set of natural canonicalized hand trajectories R_J."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "1 \\le k \\le K-1",
+    "explanation": "This specifies a range for the index k, indicating that k can be any integer from 1 up to K-1, inclusive."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\{(h_1 - o_1) | h_1 \\in \\mathcal{J}_1\\}",
+    "explanation": "This represents the set of relative positions between hand keypoints and an object keypoint at the starting frame 1. For each hand keypoint h_1 in J_1, the difference (h_1 - o_1) is calculated."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\{v_k^{ho} | o_k \\in P_k\\}",
+    "explanation": "This represents a set of hand-object relative velocities at frame k, where each velocity v_k^ho corresponds to an object point o_k in the set P_k."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "h_{k+1} - o_{k+1} = (h_k - o_k) + \\Delta t v_k^{ho}",
+    "explanation": "This equation describes how the hand-object relative position at frame k+1 is derived iteratively from the relative position at frame k. It states that the relative position (h_k - o_k) is updated by adding the product of the time step (\u0394t) and the hand-object relative velocity (v_k^ho)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "f_{\\mathcal{T} \\to \\mathcal{S}}: \\mathcal{R}_{\\mathcal{T}} \\to \\mathcal{R}_{\\mathcal{S}}",
+    "explanation": "This defines a function f_T->S that converts hand-object temporal relations T (from the set R_T) into hand-object spatial relations S (from the set R_S)."
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "content_type": "formulas",
+    "latex": "\\mathcal{M}_{\\mathcal{T}} \\subseteq \\mathcal{M}_{\\mathcal{S}} \\subseteq \\mathcal{M}_{\\mathcal{J}}",
+    "explanation": "This states that the manifold of hand-object temporal relations (M_T) is a subset of the manifold of hand-object spatial relations (M_S), which in turn is a subset of the manifold of canonicalized hand trajectories (M_J). This implies a hierarchical relationship where M_J is the most general and M_T is the most specific."
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "source": "1312.5602v1.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 6,
+    "error": ""
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 5,
+    "error": ""
+  },
+  {
+    "source": "1312.6114.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 7,
+    "error": ""
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 5,
+    "error": ""
+  },
+  {
+    "source": "1406.2661.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 2,
+    "status": "ok",
+    "n_records": 11,
+    "error": ""
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "1412.6980.pdf",
+    "page": 8,
+    "status": "ok",
+    "n_records": 2,
+    "error": ""
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 9,
+    "error": ""
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 14,
+    "error": ""
+  },
+  {
+    "source": "1502.03167v3.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 10,
+    "error": ""
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 2,
+    "status": "ok",
+    "n_records": 5,
+    "error": ""
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 5,
+    "error": ""
+  },
+  {
+    "source": "1506.01230v2.pdf",
+    "page": 6,
+    "status": "ok",
+    "n_records": 8,
+    "error": ""
+  },
+  {
+    "source": "1512.00242v1.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 6,
+    "error": ""
+  },
+  {
+    "source": "1512.03385.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 2,
+    "error": ""
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 6,
+    "error": ""
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 6,
+    "status": "ok",
+    "n_records": 14,
+    "error": ""
+  },
+  {
+    "source": "1706.03762.pdf",
+    "page": 7,
+    "status": "ok",
+    "n_records": 1,
+    "error": ""
+  },
+  {
+    "source": "1803.05649v2.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 9,
+    "error": ""
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "1805.08672v4.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 1,
+    "error": ""
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 1,
+    "error": ""
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "1808.04096v1.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 7,
+    "error": ""
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 2,
+    "status": "ok",
+    "n_records": 6,
+    "error": ""
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 6,
+    "status": "ok",
+    "n_records": 6,
+    "error": ""
+  },
+  {
+    "source": "1810.05633v2.pdf",
+    "page": 8,
+    "status": "ok",
+    "n_records": 5,
+    "error": ""
+  },
+  {
+    "source": "1904.01500v1.pdf",
+    "page": 2,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "2008.06239v2.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "2009.08438v2.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 10,
+    "error": ""
+  },
+  {
+    "source": "2012.04128v1.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 6,
+    "error": ""
+  },
+  {
+    "source": "2103.10093v1.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "2104.09630v2.pdf",
+    "page": 7,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "2104.09630v2.pdf",
+    "page": 9,
+    "status": "ok",
+    "n_records": 1,
+    "error": ""
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 13,
+    "error": ""
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "2106.06828v1.pdf",
+    "page": 7,
+    "status": "ok",
+    "n_records": 2,
+    "error": ""
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 3,
+    "status": "ok",
+    "n_records": 15,
+    "error": ""
+  },
+  {
+    "source": "2106.08254v2.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "2107.01343v1.pdf",
+    "page": 24,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 17,
+    "error": ""
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 6,
+    "status": "ok",
+    "n_records": 3,
+    "error": ""
+  },
+  {
+    "source": "2305.15349v4.pdf",
+    "page": 7,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 14,
+    "status": "ok",
+    "n_records": 12,
+    "error": ""
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 15,
+    "status": "ok",
+    "n_records": 7,
+    "error": ""
+  },
+  {
+    "source": "2306.11113v2.pdf",
+    "page": 16,
+    "status": "ok",
+    "n_records": 8,
+    "error": ""
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 4,
+    "status": "ok",
+    "n_records": 7,
+    "error": ""
+  },
+  {
+    "source": "2307.07605v1.pdf",
+    "page": 6,
+    "status": "ok",
+    "n_records": 4,
+    "error": ""
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 5,
+    "status": "ok",
+    "n_records": 5,
+    "error": ""
+  },
+  {
+    "source": "2402.14810v1.pdf",
+    "page": 17,
+    "status": "ok",
+    "n_records": 19,
+    "error": ""
+  }
+]
